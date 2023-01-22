@@ -11,11 +11,36 @@ The documentation consists of a list of endpoints implemented in this API. For e
 - [Schedule](#schedule)
 
 # Subjects
+
+
+
 # Teachers
+
+
+
 # Disciplines
+
+
+
 # Groups
+
+
+
 # Users
+
+
+
 # Auth
+
+
+
 # Security
+
+
+
 # Poll
+
+
+
+
 # Schedule
