@@ -14,6 +14,8 @@ The documentation consists of a list of endpoints implemented in this API. For e
 
 ## Get subject
 
+`GET /v2/subjects/`
+
 # Teachers
 
 
