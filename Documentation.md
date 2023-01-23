@@ -18,6 +18,13 @@ The documentation consists of a list of endpoints implemented in this API. For e
 ```ts
 Bearer <JWT Token>
 ```
+### Request options
+```ts
+{
+  params: {
+    subjectId: string,
+  }
+}
 
 # Teachers
 
