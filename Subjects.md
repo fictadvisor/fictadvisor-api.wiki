@@ -23,9 +23,9 @@ Bearer <JWT Token>
 400 InvalidParamException: subjectId
 ```
 **Scenario**
->>
+>
 null
->>
+>
 ***
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
