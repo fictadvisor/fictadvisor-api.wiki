@@ -6,15 +6,15 @@ The documentation consists of a list of endpoints implemented in this API. For e
 
 # Endpoints
 
-- [Subjects](#subjects)
-- [Teachers](#teachers)
-- [Disciplines](#disciplines)
-- [Groups](#groups)
-- [Users](#users)
-- [Auth](#auth)
-- [Security](#security)
-- [Poll](#poll)
-- [Schedule](#schedule)
+- [Subjects](https://github.com/fictadvisor/fictadvisor-api/wiki/Subjects)
+- [Teachers](https://github.com/fictadvisor/fictadvisor-api/wiki/Teachers)
+- [Disciplines](https://github.com/fictadvisor/fictadvisor-api/wiki/Disciplines)
+- [Groups](https://github.com/fictadvisor/fictadvisor-api/wiki/Groups)
+- [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
+- [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
+- [Security](https://github.com/fictadvisor/fictadvisor-api/wiki/Security)
+- [Poll](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll)
+- [Schedule](https://github.com/fictadvisor/fictadvisor-api/wiki/Schedule)
 
 # Guards
 
