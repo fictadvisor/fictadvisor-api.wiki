@@ -15,3 +15,11 @@ Bearer <JWT Token>
 **Response body**
 ```ts
 {
+  id: string,
+  name: string
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidParamException: subjectId
+```
