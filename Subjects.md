@@ -59,7 +59,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `Створити предмет`
+### `POST /api/v2/subjects`
 **Scenario**
 >
 **Authorization**
