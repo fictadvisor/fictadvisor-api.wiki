@@ -12,7 +12,7 @@ The documentation consists of a list of endpoints implemented in this API. For e
 
 # Subjects
 
-## Get subject
+## `GET /v2/subjects/:subjectId`
 
 ### Method and path
 `GET /v2/subjects/:subjectId`
