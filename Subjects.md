@@ -1,8 +1,8 @@
 # Navigation
-- [Отримати предмет за id](###/v2/subjects/:subjectId)
+- [Отримати предмет за id](###subjectId)
 - [Отримати перелік всіх предметів](###/api/v2/subjects)
 
-
+# Endpoints
 ***
 ### `GET /v2/subjects/:subjectId`
 **Scenario**
