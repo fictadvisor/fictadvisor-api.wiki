@@ -1,7 +1,7 @@
 # Navigation
 - [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати перелік всіх предметів](#get-v2subjects)
-- [Створити предмет](#)
+- [Створити предмет](##post-v2subjects)
 
 # Endpoints
 ***
@@ -59,7 +59,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `POST /api/v2/subjects`
+### `POST /v2/subjects`
 **Scenario**
 >
 **Authorization**
