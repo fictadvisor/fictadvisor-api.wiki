@@ -1,5 +1,5 @@
 # Navigation
-- [Отримати предмет за id](#GET /v2/subjects/:subjectId)
+- [Отримати предмет за id](#/v2/subjects/:subjectId)
 
 
 ### `GET /v2/subjects/:subjectId`
