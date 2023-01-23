@@ -25,6 +25,7 @@ Bearer <JWT Token>
     subjectId: string,
   }
 }
+```
 
 # Teachers
 
