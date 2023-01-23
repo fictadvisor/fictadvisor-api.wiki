@@ -1,7 +1,9 @@
 # Navigation
 - [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати перелік всіх предметів](#get-v2subjects)
-- [Створити предмет](##post-v2subjects)
+- [Створити предмет](#post-v2subjects)
+- [Оновити предмет](#patch-v2subjectssubjectId)
+- [Видалити предмет](#delete-v2subjectssubjectId)
 
 # Endpoints
 ***
@@ -71,6 +73,50 @@ Bearer <JWT AccessToken>
 {
   name: string,
 }
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+
+```
+
+***
+### `PATCH /api/v2/subjects/:subjectId`
+**Scenario**
+>
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  name: string,
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+
+```
+
+***
+### `DELETE /api/v2/subjects/:subjectId`
+**Scenario**
+>
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+
 ```
 **Response body**
 ```ts
