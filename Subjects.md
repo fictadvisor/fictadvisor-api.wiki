@@ -1,6 +1,7 @@
 # Navigation
 - [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати перелік всіх предметів](#get-v2subjects)
+- [Створити предмет](#)
 
 # Endpoints
 ***
@@ -51,6 +52,29 @@ Bearer <JWT AccessToken>
   id: string
   }]
 }
+```
+**Expected exceptions**
+```ts
+
+```
+
+***
+### `Створити предмет`
+**Scenario**
+>
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  name: string,
+}
+```
+**Response body**
+```ts
+
 ```
 **Expected exceptions**
 ```ts
