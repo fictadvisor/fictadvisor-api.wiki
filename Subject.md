@@ -1,1 +1,0 @@
-List of ***SUBJECT*** endpoints
