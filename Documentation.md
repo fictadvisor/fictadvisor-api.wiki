@@ -12,7 +12,7 @@ The documentation consists of a list of endpoints implemented in this API. For e
 
 # Subjects
 
-## `GET /v2/subjects/:subjectId`
+### `GET /v2/subjects/:subjectId`
 
 **Authorization**
 ```ts
