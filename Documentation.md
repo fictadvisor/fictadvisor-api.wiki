@@ -26,6 +26,17 @@ Bearer <JWT Token>
   }
 }
 ```
+### Response body
+```ts
+{
+  id: string,
+  name: string
+}
+```
+### Expected exceptions
+```ts
+400 InvalidParam: subjectId
+```
 
 # Teachers
 
