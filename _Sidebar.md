@@ -1,3 +1,9 @@
-### Documentation
-
-## Subjects
+- [Subjects](#subjects)
+- [Teachers](#teachers)
+- [Disciplines](#disciplines)
+- [Groups](#groups)
+- [Users](#users)
+- [Auth](#auth)
+- [Security](#security)
+- [Poll](#poll)
+- [Schedule](#schedule)
