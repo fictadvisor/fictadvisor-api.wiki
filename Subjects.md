@@ -1,3 +1,7 @@
+# Navigation
+- [Отримати предмет за id](### `GET /v2/subjects/:subjectId`)
+
+
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
 ```ts
