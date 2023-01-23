@@ -1,10 +1,10 @@
 # Navigation
-- [Отримати предмет за id](#Отримати предмет за id)
+- [Отримати предмет за id](###/v2/subjects/:subjectId)
 - [Отримати перелік всіх предметів](#/api/v2/subjects)
 
 
 ***
-### Отримати предмет за id `GET /v2/subjects/:subjectId`
+### `GET /v2/subjects/:subjectId`
 **Scenario**
 >
 **Authorization**
