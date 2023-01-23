@@ -35,7 +35,7 @@ Bearer <JWT Token>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidParam: subjectId
+400 InvalidParamException: subjectId
 ```
 
 # Teachers
