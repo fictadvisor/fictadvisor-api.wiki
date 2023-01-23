@@ -14,11 +14,11 @@ The documentation consists of a list of endpoints implemented in this API. For e
 
 ## `GET /v2/subjects/:subjectId`
 
-### Authorization
+**Authorization**
 ```ts
 Bearer <JWT Token>
 ```
-### Request options
+**Request options**
 ```ts
 {
   params: {
@@ -26,14 +26,14 @@ Bearer <JWT Token>
   }
 }
 ```
-### Response body
+**Response body**
 ```ts
 {
   id: string,
   name: string
 }
 ```
-### Expected exceptions
+**Expected exceptions**
 ```ts
 400 InvalidParam: subjectId
 ```
