@@ -1,2 +1,3 @@
 Welcome to the fictadvisor-api wiki!
-[Documentation](#)
+
+[Documentation](https://github.com/fictadvisor/fictadvisor-api/wiki/Documentation)
