@@ -32,7 +32,7 @@ Bearer <JWT Token>
 ```
 
 ***
-### `GET /api/v2/subjects`
+### `GET /v2/subjects`
 **Scenario**
 >
 **Authorization**
