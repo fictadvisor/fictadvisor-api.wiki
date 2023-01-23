@@ -84,7 +84,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `PATCH /api/v2/subjects/:subjectId`
+### `PATCH /v2/subjects/:subjectId`
 **Scenario**
 >
 **Authorization**
@@ -107,7 +107,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `DELETE /api/v2/subjects/:subjectId`
+### `DELETE /v2/subjects/:subjectId`
 **Scenario**
 >
 **Authorization**
