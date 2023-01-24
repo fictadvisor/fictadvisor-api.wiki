@@ -84,7 +84,7 @@ Bearer <JWT AccessToken>
 ```ts
 400 InvalidBodyException: 'Name is too short (min: 5)'
 400 InvalidBodyException: 'Name is too long (max: 150)'
-400 InvalidBodeException: 'Name can not be empty'
+400 InvalidBodyException: 'Name can not be empty'
 ```
 
 ***
@@ -115,7 +115,7 @@ Bearer <JWT AccessToken>
 400 InvalidParamException: subjectId
 400 InvalidBodyException: 'Name is too short (min: 5)'
 400 InvalidBodyException: 'Name is too long (max: 150)'
-400 InvalidBodeException: 'Name can not be empty'
+400 InvalidBodyException: 'Name can not be empty'
 ```
 
 ***
