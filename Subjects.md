@@ -8,8 +8,6 @@
 # Endpoints
 ***
 ### `GET /v2/subjects/:subjectId`
-**Scenario**
->ппп
 **Authorization**
 ```ts
 Bearer <JWT Token>
@@ -36,8 +34,6 @@ Bearer <JWT Token>
 
 ***
 ### `GET /v2/subjects`
-**Scenario**
->
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -62,8 +58,6 @@ Bearer <JWT AccessToken>
 
 ***
 ### `POST /v2/subjects`
-**Scenario**
->
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -89,8 +83,6 @@ Bearer <JWT AccessToken>
 
 ***
 ### `PATCH /v2/subjects/:subjectId`
-**Scenario**
->
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -120,8 +112,6 @@ Bearer <JWT AccessToken>
 
 ***
 ### `DELETE /v2/subjects/:subjectId`
-**Scenario**
->
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
