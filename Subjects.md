@@ -9,7 +9,7 @@
 ***
 ### `GET /v2/subjects/:subjectId`
 **Scenario**
->
+>ппп
 **Authorization**
 ```ts
 Bearer <JWT Token>
