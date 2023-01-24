@@ -79,10 +79,10 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-  subjects: {
-    name: string,
-    id: string,
-  }
+{
+  id: string,
+  name: string,
+}
 ```
 **Expected exceptions**
 ```ts
