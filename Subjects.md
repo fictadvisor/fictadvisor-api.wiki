@@ -50,7 +50,7 @@ Bearer <JWT AccessToken>
 ```ts
 {
   subjects: [{
-  name: string
+  name: string,
   id: string
   }]
 }
@@ -71,7 +71,9 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  name: string,
+  body: {
+    name: string,
+  }
 }
 ```
 **Response body**
@@ -80,7 +82,9 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-
+400 InvalidBodyException: 'Name is too short (min: 5)'
+400 InvalidBodyException: 'Name is too long (max: 150)'
+400 InvalidBodeException: 'Name can not be empty'
 ```
 
 ***
@@ -94,7 +98,12 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  name: string,
+  params:{
+    subjectId: string,
+  }
+  body: {
+    name: string,
+  }
 }
 ```
 **Response body**
@@ -103,7 +112,10 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-
+400 InvalidParamException: subjectId
+400 InvalidBodyException: 'Name is too short (min: 5)'
+400 InvalidBodyException: 'Name is too long (max: 150)'
+400 InvalidBodeException: 'Name can not be empty'
 ```
 
 ***
@@ -116,7 +128,11 @@ Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
-
+{
+  params:{
+    subjectId: string,
+  }
+}
 ```
 **Response body**
 ```ts
@@ -124,5 +140,5 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-
+400 InvalidParamException: subjectId
 ```
