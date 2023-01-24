@@ -23,7 +23,7 @@ Bearer <JWT AccessToken>
 ```ts
 {
   id: string,
-  name: string
+  name: string,
 }
 ```
 **Expected exceptions**
@@ -41,11 +41,11 @@ Bearer <JWT AccessToken>
 ```ts
 {
   query: {
-    page?: number;
-    pageSize?: number;
-    search?: string;
-    sort?: string;
-    order?: 'asc' | 'desc';
+    page?: number,
+    pageSize?: number,
+    search?: string,
+    sort?: string,
+    order?: 'asc' | 'desc',
   }
 }
 ```
@@ -54,7 +54,7 @@ Bearer <JWT AccessToken>
 {
   subjects: {
     name: string,
-    id: string
+    id: string,
   }[]
 }
 ```
