@@ -79,7 +79,10 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
+  subjects: {
+    name: string,
+    id: string,
+  }
 ```
 **Expected exceptions**
 ```ts
@@ -97,7 +100,7 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     subjectId: string,
   }
   body: {
