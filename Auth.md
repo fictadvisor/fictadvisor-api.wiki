@@ -5,7 +5,6 @@
 - [Відправити код на відновлення паролю](#post-v2usersforgotPassword)
 - [Відновити пароль](#post-v2usersresetPasswordtoken)
 - [Оновити пароль в кабінеті](#patch-v2authupdatePassword)
-- [Відновити пароль](#post-v2usersresetPasswordtoken)
 - [Оновити токен доступу](#patch-v2authrefresh)
 
 # Endpoints
