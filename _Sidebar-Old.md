@@ -1,5 +1,5 @@
 - [Subjects](https://github.com/fictadvisor/fictadvisor-api/wiki/Subjects)
-- [Teachers](#teachers)
+- [Teachers](https://github.com/fictadvisor/fictadvisor-api/wiki/Teachers)
 - [Disciplines](#disciplines)
 - [Groups](#groups)
 - [Users](#users)
