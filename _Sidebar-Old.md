@@ -1,4 +1,4 @@
-- [Subjects](#subjects)
+- [Subjects](https://github.com/fictadvisor/fictadvisor-api/wiki/Subjects)
 - [Teachers](#teachers)
 - [Disciplines](#disciplines)
 - [Groups](#groups)
