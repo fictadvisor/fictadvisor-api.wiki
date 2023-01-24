@@ -9,7 +9,7 @@
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
 ```ts
-Bearer <JWT Token>
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
