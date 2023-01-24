@@ -39,15 +39,23 @@ Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
-
+{
+  query: {
+    page?: number;
+    pageSize?: number;
+    search?: string;
+    sort?: string;
+    order?: 'asc' | 'desc';
+  }
+}
 ```
 **Response body**
 ```ts
 {
-  subjects: [{
-  name: string,
-  id: string
-  }]
+  subjects: {
+    name: string,
+    id: string
+  }[]
 }
 ```
 **Expected exceptions**
