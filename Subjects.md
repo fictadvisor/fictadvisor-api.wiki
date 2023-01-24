@@ -6,7 +6,6 @@
 - [Видалити предмет](#delete-v2subjectssubjectId)
 
 # Endpoints
-***
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
 ```ts
