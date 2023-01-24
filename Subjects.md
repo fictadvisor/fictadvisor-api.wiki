@@ -9,7 +9,7 @@
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
+
 ```
 **Request options**
 ```ts
@@ -35,7 +35,7 @@ Bearer <JWT AccessToken>
 ### `GET /v2/subjects`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
+
 ```
 **Request options**
 ```ts
@@ -129,7 +129,7 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     subjectId: string,
   }
 }
