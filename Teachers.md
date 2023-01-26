@@ -1,5 +1,5 @@
 # Navigation
-- [Отримати викладача](#get-v2subjectssubjectid)
+- [Отримати викладача](#get-v2teachers)
 - [Отримати перелік всіх викладачів](#get-v2subjects)
 - [Створити викладача](#post-v2subjects)
 - [Оновити викладача](#patch-v2subjectssubjectId)
