@@ -160,7 +160,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `DELETE /v2/subjects/:subjectId`
+### `DELETE /v2/teacher/:teacherId`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -169,7 +169,7 @@ Bearer <JWT AccessToken>
 ```ts
 {
   params: {
-    subjectId: string,
+    teacherId: string,
   }
 }
 ```
@@ -179,5 +179,5 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidParamException: subjectId
+400 InvalidEntityException: 'teacher with such id is not found'
 ```
