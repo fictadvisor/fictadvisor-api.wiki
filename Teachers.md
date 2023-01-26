@@ -6,8 +6,8 @@
 - [Видалити викладача](#delete-v2teachersteacherId)
 ---
 - [Отримати всі контакти викладача](#get-v2teachersteacherIdcontacts)
-- [Отримати контакт викладача](#get-v2teachersteacherIdcontacts)
-- [Створити контакт викладача](#get-v2teachersteacherIdcontacts)
+- [Отримати контакт викладача](#get-v2teachersteacherIdcontactsname)
+- [Створити контакт викладача](#post-v2teachersteacherIdcontacts)
 - [Оновити контакт викладача](#get-v2teachersteacherIdcontacts)
 - [Видалити контакт викладача](#get-v2teachersteacherIdcontacts)
 
@@ -180,4 +180,59 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityException: 'teacher with such id is not found'
+```
+
+***
+### `GET /v2/teachers/:teacherId/contacts`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  contacts:{
+    name: string,
+    value: string,
+  }[]
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: `teacher with such id is not found`
+```
+
+***
+### `GET /v2/teachers/:teacherId/contacts/:name`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+    name: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  name: string,
+  value: string,
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: `сontact with such name is not found`
 ```
