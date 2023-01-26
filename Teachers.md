@@ -100,9 +100,7 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-{
 
-}
 ```
 **Expected exceptions**
 ```ts
@@ -121,7 +119,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `PATCH /v2/subjects/:subjectId`
+### `PATCH /v2/teachers/:teacherId`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -130,10 +128,14 @@ Bearer <JWT AccessToken>
 ```ts
 {
   params: {
-    subjectId: string,
+    teacherId: string,
   }
   body: {
-    name: string,
+    firstName?: string,
+    middleName?: string,
+    lastName?: string,
+    description?: string,
+    avatar?: string,
   }
 }
 ```
@@ -143,10 +145,18 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidParamException: 'subjectId'
-400 InvalidBodyException: 'name is too short (min: 5)'
-400 InvalidBodyException: 'name is too long (max: 150)'
-400 InvalidBodyException: 'name can not be empty'
+400 InvalidEntityException: 'teacher with such id is not found'
+
+400 InvalidBodyException: 'firstName is too short (min: 2)'
+400 InvalidBodyException: 'firstName is too long (max: 40)'
+
+400 InvalidBodyException: 'middleName is too short (min: 2)'
+400 InvalidBodyException: 'middleName is too long (max: 40)'
+
+400 InvalidBodyException: 'lastName is too short (min: 2)'
+400 InvalidBodyException: 'lastName is too long (max: 40)'
+
+400 InvalidBodyException: 'description is too long (max: 400)'
 ```
 
 ***
