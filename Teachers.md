@@ -160,7 +160,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `DELETE /v2/teacher/:teacherId`
+### `DELETE /v2/teachers/:teacherId`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
