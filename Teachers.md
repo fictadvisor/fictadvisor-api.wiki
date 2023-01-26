@@ -91,10 +91,10 @@ Bearer <JWT AccessToken>
 {
   body: {
     firstName: string,
-    middleName: string,
+    middleName?: string,
     lastName: string,
-    description: string,
-    avatar: string,
+    description?: string,
+    avatar?: string,
   }
 }
 ```
