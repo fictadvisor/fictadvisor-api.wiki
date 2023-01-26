@@ -1,6 +1,6 @@
 # Navigation
-- [Отримати викладача](#get-v2teachers)
-- [Отримати перелік всіх викладачів](#get-v2teachersteacherId)
+- [Отримати викладача](#get-v2teachersteacherId)
+- [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2subjectssubjectId)
 - [Видалити викладача](#delete-v2subjectssubjectId)
