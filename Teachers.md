@@ -129,7 +129,8 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  }
+  },
+
   body: {
     firstName?: string,
     middleName?: string,
@@ -231,6 +232,29 @@ Bearer <JWT AccessToken>
   name: string,
   value: string,
 }
+```
+**Expected exceptions**
+```ts
+400 InvalidContactNameException: `сontact with such name is not found`
+```
+
+***
+### `POST /v2/teachers/:teacherId/contacts/`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+  }
+}
+```
+**Response body**
+```ts
+
 ```
 **Expected exceptions**
 ```ts
