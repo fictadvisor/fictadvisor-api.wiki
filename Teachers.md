@@ -234,5 +234,5 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: `сontact with such name is not found`
+400 InvalidContactNameException: `сontact with such name is not found`
 ```
