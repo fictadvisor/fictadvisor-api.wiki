@@ -2,8 +2,8 @@
 - [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
-- [Оновити викладача](#patch-v2subjectssubjectId)
-- [Видалити викладача](#delete-v2subjectssubjectId)
+- [Оновити викладача](#patch-v2teachersteacherId)
+- [Видалити викладача](#delete-v2teachersteacherId)
 
 - [Отримати контакт викладача](#delete-vsubjectssubjectId)
 - [Отримати всі контакти викладача](#delete-v2subjectssubjectId)
