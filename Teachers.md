@@ -8,8 +8,8 @@
 - [Отримати всі контакти викладача](#get-v2teachersteacherIdcontacts)
 - [Отримати контакт викладача](#get-v2teachersteacherIdcontactsname)
 - [Створити контакт викладача](#post-v2teachersteacherIdcontacts)
-- [Оновити контакт викладача](#get-v2teachersteacherIdcontacts)
-- [Видалити контакт викладача](#get-v2teachersteacherIdcontacts)
+- [Оновити контакт викладача](#patch-v2teachersteacherIdcontactsname)
+- [Видалити контакт викладача](#delete-v2teachersteacherIdcontactsname)
 
 
 # Endpoints
@@ -129,7 +129,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  },
+  }
 
   body: {
     firstName?: string,
@@ -235,6 +235,8 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+
 400 InvalidContactNameException: `сontact with such name is not found`
 ```
 
@@ -250,6 +252,11 @@ Bearer <JWT AccessToken>
   params:{
     teacherId: string,
   }
+
+  body:{
+    name: string,
+    value: string,
+  }
 }
 ```
 **Response body**
@@ -258,5 +265,45 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+
+400 InvalidBodyException: 'name is too long (max: 20)'
+400 InvalidBodyException: 'name can not be empty'
+
+400 InvalidBodyException: 'value is too long (max: 100)'
+400 InvalidBodyException: 'value can not be empty'
+```
+
+***
+### `PATCH /v2/teachers/:teacherId/contacts/:name`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+    name: string,
+  }
+
+  body:{
+    name?: string,
+    value?: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
 400 InvalidContactNameException: `сontact with such name is not found`
+
+400 InvalidBodyException: 'name is too long (max: 20)'
+
+400 InvalidBodyException: 'value is too long (max: 100)'
 ```
