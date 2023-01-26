@@ -1,7 +1,7 @@
 # Navigation
 - [Отримати викладача](#get-v2teachers)
-- [Отримати перелік всіх викладачів](#get-v2subjects)
-- [Створити викладача](#post-v2subjects)
+- [Отримати перелік всіх викладачів](#get-v2teachers/:teacherId)
+- [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2subjectssubjectId)
 - [Видалити викладача](#delete-v2subjectssubjectId)
 
@@ -20,33 +20,7 @@
 ```
 **Request options**
 ```ts
-
-```
-**Response body**
-```ts
-{
-  id: string,
-  firstName: string,
-  middleName: string,
-  lastName: string,
-}
-```
-**Expected exceptions**
-```ts
-400 InvalidQueryException: 'page must be a number'
-400 InvalidQueryException: 'pageSize must be a number'
-400 InvalidQueryException: 'wrong value for order'
-```
-
-***
-### `GET /v2/subjects`
-**Authorization**
-```ts
-
-```
-**Request options**
-```ts
-{
+{  
   query: {
     page?: number,
     pageSize?: number,
@@ -59,19 +33,53 @@
 **Response body**
 ```ts
 {
-  subjects: {
-    name: string,
-    id: string,
+  teachers:{
+  id: string,
+  firstName: string,
+  middleName: string,
+  lastName: string,
+  description: string,
+  avatar: string,
   }[]
 }
 ```
 **Expected exceptions**
 ```ts
-
+400 InvalidQueryException: 'page must be a number'
+400 InvalidQueryException: 'pageSize must be a number'
+400 InvalidQueryException: 'wrong value for order'
 ```
 
 ***
-### `POST /v2/subjects`
+### `GET /v2/teachers/:teacherId`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  
+}
+```
+**Response body**
+```ts
+{
+  id: string,
+  firstName: string,
+  middleName: string,
+  lastName: string,
+  description: string,
+  avatar: string,
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: `teacher with such id is not found`
+```
+
+***
+### `POST /v2/teachers`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -80,22 +88,34 @@ Bearer <JWT AccessToken>
 ```ts
 {
   body: {
-    name: string,
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    description: string,
+    avatar: string,
   }
 }
 ```
 **Response body**
 ```ts
 {
-  id: string,
-  name: string,
+
 }
 ```
 **Expected exceptions**
 ```ts
-400 InvalidBodyException: 'name is too short (min: 5)'
-400 InvalidBodyException: 'name is too long (max: 150)'
-400 InvalidBodyException: 'name can not be empty'
+400 InvalidBodyException: 'firstName is too short (min: 2)'
+400 InvalidBodyException: 'firstName is too long (max: 40)'
+400 InvalidBodyException: 'firstName can not be empty'
+
+400 InvalidBodyException: 'middleName is too short (min: 2)'
+400 InvalidBodyException: 'middleName is too long (max: 40)'
+
+400 InvalidBodyException: 'lastName is too short (min: 2)'
+400 InvalidBodyException: 'lastName is too long (max: 40)'
+400 InvalidBodyException: 'lastName can not be empty'
+
+400 InvalidBodyException: 'description is too long (max: 400)'
 ```
 
 ***
