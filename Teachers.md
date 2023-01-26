@@ -5,11 +5,11 @@
 - [Оновити викладача](#patch-v2teachersteacherId)
 - [Видалити викладача](#delete-v2teachersteacherId)
 
-- [Отримати контакт викладача](#delete-vsubjectssubjectId)
-- [Отримати всі контакти викладача](#delete-v2subjectssubjectId)
-- [Створити контакт викладача](#delete-v2subjectssubjectId)
-- [Оновити контакт викладача](#delete-v2subjectssubjectId)
-- [Видалити контакт викладача](#delete-v2subjectssubjectId)
+- [Отримати всі контакти викладача](#get-v2teachersteacherIdcontacts)
+- [Отримати контакт викладача](#get-v2teachersteacherIdcontacts)
+- [Створити контакт викладача](#get-v2teachersteacherIdcontacts)
+- [Оновити контакт викладача](#get-v2teachersteacherIdcontacts)
+- [Видалити контакт викладача](#get-v2teachersteacherIdcontacts)
 
 
 # Endpoints
