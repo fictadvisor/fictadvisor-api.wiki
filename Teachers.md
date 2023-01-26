@@ -59,7 +59,9 @@
 **Request options**
 ```ts
 {
-  
+  params:{
+    teacherId: string,
+  }
 }
 ```
 **Response body**
