@@ -307,3 +307,28 @@ Bearer <JWT AccessToken>
 
 400 InvalidBodyException: 'value is too long (max: 100)'
 ```
+
+***
+### `DELETE /v2/teachers/:teacherId/contacts/:name`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+    name: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+400 InvalidContactNameException: `сontact with such name is not found`
+```
