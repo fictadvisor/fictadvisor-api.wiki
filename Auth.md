@@ -6,6 +6,8 @@
 - [Відновити пароль](#post-v2usersresetPasswordtoken)
 - [Оновити пароль в кабінеті](#patch-v2authupdatePassword)
 - [Оновити токен доступу](#patch-v2authrefresh)
+- [Відправити лист для підтвердження пошти](#post-v2authregisterverifyEmail)
+- [Верифікувати користувача](#post-v2authregisterverifyEmailtoken)
 
 # Endpoints
 ### `POST /v2/auth/register`
@@ -201,4 +203,50 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 
+```
+
+***
+### `Post /v2/auth/register/verifyEmail`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  body: {
+    email: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+429 TooManyActionsException: 'Too many actions. Try later'
+```
+
+***
+### `Post /v2/auth/register/verifyEmail/:token`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params: {
+    token: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidVerificationTokenException: 'Verification token is expired or invalid'
 ```
