@@ -179,7 +179,7 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-
+400 PasswordRepeatException: The passwords are the same
 ```
 
 ***
