@@ -1,5 +1,6 @@
 # Navigation
 - [Отримати перелік всіх викладачів](#get-v2teachers)
+- [Отримати всі ролі викладача](#get-v2teachersteacherIdroles)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2teachersteacherId)
@@ -48,6 +49,31 @@
 400 InvalidQueryException: 'page must be a number'
 400 InvalidQueryException: 'pageSize must be a number'
 400 InvalidQueryException: 'wrong value for order'
+```
+
+***
+### `GET /v2/teachers/:teacherId/roles`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  roles: string[],
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: `teacher with such id is not found`
 ```
 
 ***
