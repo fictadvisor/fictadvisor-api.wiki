@@ -78,7 +78,7 @@
 ```
 **Expected exceptions**
 ```ts
-
+402 UnauthorizedException: The email hasn't verified yet
 ```
 
 ***
