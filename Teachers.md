@@ -213,7 +213,7 @@ Bearer <JWT AccessToken>
 ### `GET /v2/teachers/:teacherId/contacts`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -241,7 +241,7 @@ Bearer <JWT AccessToken>
 ### `GET /v2/teachers/:teacherId/contacts/:name`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -270,7 +270,7 @@ Bearer <JWT AccessToken>
 ### `POST /v2/teachers/:teacherId/contacts/`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -304,7 +304,7 @@ Bearer <JWT AccessToken>
 ### `PATCH /v2/teachers/:teacherId/contacts/:name`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -338,7 +338,7 @@ Bearer <JWT AccessToken>
 ### `DELETE /v2/teachers/:teacherId/contacts/:name`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
