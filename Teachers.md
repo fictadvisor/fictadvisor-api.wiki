@@ -17,7 +17,7 @@
 ### `GET /v2/teachers/`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -55,7 +55,7 @@
 ### `GET /v2/teachers/:teacherId/roles`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -80,7 +80,7 @@
 ### `GET /v2/teachers/:teacherId`
 **Authorization**
 ```ts
-
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
