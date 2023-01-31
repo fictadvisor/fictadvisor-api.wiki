@@ -1,6 +1,6 @@
 # Navigation
-- [Перевірити статус студента](#patch-v2usersuserIdverifyStudent)
-- [Перевірити статус супергероя](#patch-v2usersuserIdverifySuperhero)
+- [Верифікувати статус студента](#patch-v2usersuserIdverifyStudent)
+- [Верифікувати статус супергероя](#patch-v2usersuserIdverifySuperhero)
 
 # Endpoints
 
