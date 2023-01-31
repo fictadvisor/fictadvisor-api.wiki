@@ -8,6 +8,7 @@
 - [Оновити токен доступу](#patch-v2authrefresh)
 - [Відправити лист для підтвердження пошти](#post-v2authregisterverifyEmail)
 - [Верифікувати користувача](#post-v2authregisterverifyEmailtoken)
+- [Перевірити чи існує за поштою | юзернеймом](#get-v2authverifyIsRegistered)
 
 # Endpoints
 ### `POST /v2/auth/register`
@@ -249,4 +250,31 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidVerificationTokenException: 'Verification token is expired or invalid'
+```
+
+***
+### `Get /v2/auth/verifyIsRegistered`
+**Authorization**
+```ts
+
+```
+**Request options**
+
+
+****Query****
+```ts
+
+{
+  params: {
+    username?: string;
+    email?: string;
+  }
+}
+```
+**Response body**
+```ts
+true | false
+```
+**Expected exceptions**
+```ts
 ```
