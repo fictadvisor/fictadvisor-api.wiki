@@ -120,6 +120,10 @@ Request options
 Response body
 
 ```typescript
+{
+  id: string,
+  code: string,
+}
 ```
 
 Expected expections
@@ -142,6 +146,12 @@ Request options
 Response body
 
 ```typescript
+{
+  groups:[{
+    id: string,
+    code: string,
+  }]
+}
 ```
 
 Expected expections
@@ -150,8 +160,78 @@ Expected expections
 ```
 ***
 ### `GET /api/v2/groups/:groupId/students`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+
+Response body
+
+```typescript
+{
+  students[{
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    email: string,
+    avatar: string,
+    role: string,
+  }]
+}
+```
+
+Expected expections
+
+```typescript
+```
 ***
 ### `GET /api/v2/groups/:groupId/captain`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+
+Response body
+
+```typescript
+{
+  captain:{
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    email: string,
+    username: string,
+    avatar: string,
+  }
+}
+```
+
+Expected expections
+
+```typescript
+```
 ***
 ### `GET /api/v2/groups/:groupId/disciplines`
 ***
