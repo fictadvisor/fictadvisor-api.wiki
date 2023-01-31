@@ -152,3 +152,34 @@ Expected expections
 ### `GET /api/v2/groups/:groupId/disciplines`
 ***
 ### `GET /api/v2/groups/:groupId/disciplinesTeachers`
+***
+### `GET /api/v2/groups/:groupId/addEmails`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+emails: string[]
+}
+```
+
+Response body
+
+```typescript
+{
+users: {[
+  id: srting,
+  email: string,
+  ]}
+}
+```
+
+Expected expections
+
+```typescript
+```
