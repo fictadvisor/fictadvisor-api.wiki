@@ -14,7 +14,7 @@
 * [Видалити студента з групи](#delete-apiv2groupsgroupidremoveuserId)
 # Endpoints
 ### `POST /api/v2/groups`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -38,7 +38,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidBodyException: Proper name is expected
 ```
 
@@ -46,7 +46,7 @@ Expected expections
 
 ### `PATCH /api/v2/groups/:groupId`
 
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -73,13 +73,13 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidBodyException: Proper name is expected
 400 InvalidParamsExeption: groupId
 ```
 ***
 ### `DELETE /api/v2/groups/:groupId`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -103,12 +103,12 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId` 
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -140,7 +140,7 @@ Expected expections
 ```
 ***
 ### `GET /api/v2/groups`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -164,10 +164,10 @@ Response body
 
 ```typescript
 {
-  groups:[{
+  groups: {
     id: string,
     code: string,
-  }]
+  }[]
 }
 ```
 
@@ -180,7 +180,7 @@ Expected expections
 ```
 ***
 ### `GET /api/v2/groups/:groupId/students`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -200,26 +200,26 @@ Response body
 
 ```typescript
 {
-  students: [{
+  students: {
     firstName: string,
     middleName: string,
     lastName: string,
     email: string,
     avatar: string,
     role: string,
-  }]
+  }[]
 }
 ```
 
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/captain`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -239,7 +239,7 @@ Response body
 
 ```typescript
 {
-  captain:{
+  captain: {
     firstName: string,
     middleName: string,
     lastName: string,
@@ -253,12 +253,12 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/disciplines`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -278,22 +278,22 @@ Response body
 
 ```typescript
 {
-  disciplines:[{
+  disciplines: {
     id: string,
     subjectName: string,
-  }]
+  }[]
 }
 ```
 
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/disciplinesTeachers`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -313,18 +313,25 @@ Response body
 
 ```typescript
 {
-  disciplines:[{
+  disciplines: {
     id: string,
     subjectName: string,
-    teaher: string,
-  }]
+    teahers:{
+      id: string,
+      firstName: string,
+      middleName: string,
+      lastName: string,
+      description: string,
+      avatar: string,
+    }[]
+  }[]
 }
 ```
 
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission for this
+403 NoPermissionExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
