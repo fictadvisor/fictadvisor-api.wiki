@@ -149,6 +149,15 @@ Bearer <JWT AccessToken>
 Request options
 
 ```typescript
+{  
+  query: {
+    page?: number,
+    pageSize?: number,
+    search?: string,
+    sort?: string,
+    order?: 'asc' | 'desc',
+  }
+}
 ```
 
 Response body
@@ -165,6 +174,9 @@ Response body
 Expected expections
 
 ```typescript
+400 InvalidQueryException: page must be a number
+400 InvalidQueryException: pageSize must be a number
+400 InvalidQueryException: wrong order value
 ```
 ***
 ### `GET /api/v2/groups/:groupId/students`
