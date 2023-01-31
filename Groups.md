@@ -8,6 +8,10 @@
 * [Отримати старосту групи](https://github.com/fictadvisor/fictadvisor-api/wiki/_new?wiki%5Bname%5D=_Footer#get-apiv2groupsgroupidcaptain)
 * [Отримати дисципліни групи](https://github.com/fictadvisor/fictadvisor-api/wiki/_new?wiki%5Bname%5D=_Footer#get-apiv2groupsgroupiddisciplines)
 * [Отримати дисципліни з вчителями групи](https://github.com/fictadvisor/fictadvisor-api/wiki/_new?wiki%5Bname%5D=_Footer#get-apiv2groupsgroupiddisciplinesteachers)
+* [Додати пошти нових користувачів до групи]()
+* [Підтвердити належність студента до групи]()
+* [Надати чи забрати роль модератора групи]()
+* [Видалити студента з групи]()
 # Endpoints
 ### `POST /api/v2/groups`
 Authorisation
@@ -153,7 +157,7 @@ Expected expections
 ***
 ### `GET /api/v2/groups/:groupId/disciplinesTeachers`
 ***
-### `GET /api/v2/groups/:groupId/addEmails`
+### `POST /api/v2/groups/:groupId/addEmails`
 Authorisation
 
 ```typescript
@@ -182,4 +186,84 @@ users: {[
 Expected expections
 
 ```typescript
+403 NoPermissonExeption
+```
+***
+### `PATCH /api/v2/groups/:groupId/verify/:userId`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+state: State
+}
+```
+
+Response body
+
+```typescript
+
+```
+
+Expected expections
+
+```typescript
+403 NoPermissonExeption
+```
+***
+### `PATCH /api/v2/groups/:groupId/switch/:userId`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+roleName: RoleName
+}
+```
+
+Response body
+
+```typescript
+
+```
+
+Expected expections
+
+```typescript
+403 NoPermissonExeption
+```
+***
+### `DELETE /api/v2/groups/:groupId/remove/:userId`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+
+```
+
+Response body
+
+```typescript
+
+```
+
+Expected expections
+
+```typescript
+403 NoPermissonExeption
 ```
