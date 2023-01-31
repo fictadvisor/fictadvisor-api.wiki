@@ -38,7 +38,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidBodyException: Proper name is expected
 ```
 
@@ -73,7 +73,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidBodyException: Proper name is expected
 400 InvalidParamsExeption: groupId
 ```
@@ -103,7 +103,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
@@ -202,7 +202,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
@@ -241,7 +241,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
@@ -276,7 +276,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
@@ -312,7 +312,7 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption: You need permission for this
 400 InvalidParamsExeption: groupId
 ```
 ***
@@ -345,7 +345,7 @@ users: {[
 Expected expections
 
 ```typescript
-403 NoPermissonExeption: You need permission to do this
+403 NoPermissonExeption
 ```
 ***
 ### `PATCH /api/v2/groups/:groupId/verify/:userId`
