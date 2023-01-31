@@ -38,6 +38,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidBodyException: Proper name is expected
 ```
 
 ***
@@ -71,6 +73,9 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidBodyException: Proper name is expected
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `DELETE /api/v2/groups/:groupId`
@@ -98,6 +103,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId` 
@@ -129,6 +136,7 @@ Response body
 Expected expections
 
 ```typescript
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups`
@@ -194,6 +202,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/captain`
@@ -231,6 +241,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/disciplines`
@@ -264,6 +276,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `GET /api/v2/groups/:groupId/disciplinesTeachers`
@@ -298,6 +312,8 @@ Response body
 Expected expections
 
 ```typescript
+403 NoPermissonExeption: You need permission to do this
+400 InvalidParamsExeption: groupId
 ```
 ***
 ### `POST /api/v2/groups/:groupId/addEmails`
@@ -329,7 +345,7 @@ users: {[
 Expected expections
 
 ```typescript
-403 NoPermissonExeption
+403 NoPermissonExeption: You need permission to do this
 ```
 ***
 ### `PATCH /api/v2/groups/:groupId/verify/:userId`
