@@ -1,6 +1,7 @@
 # Navigation
 - [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати перелік всіх предметів](#get-v2subjects)
+- [Отримати викладачів предмету](#get-v2subjectssubjectIdteachers)
 - [Створити предмет](#post-v2subjects)
 - [Оновити предмет](#patch-v2subjectssubjectId)
 - [Видалити предмет](#delete-v2subjectssubjectId)
@@ -53,10 +54,12 @@
 ```ts
 {
   subjects: {
-    name: string,
     id: string,
+    name: string,
+    amount: number,
   }[]
 }
+
 ```
 **Expected exceptions**
 ```ts
@@ -118,6 +121,39 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'name is too short (min: 5)'
 400 InvalidBodyException: 'name is too long (max: 150)'
 400 InvalidBodyException: 'name can not be empty'
+```
+
+***
+### `GET /v2/subjects/:subjectId/teachers`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params: {
+    subjectId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  name: string,
+  teachers: {
+    id: string,
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    avatar: string,
+    roles: string[]
+  }[]
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidParamException: 'subjectId'
 ```
 
 ***
