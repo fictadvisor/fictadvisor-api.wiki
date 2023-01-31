@@ -180,7 +180,7 @@ Response body
 
 ```typescript
 {
-  students[{
+  students: [{
     firstName: string,
     middleName: string,
     lastName: string,
@@ -234,8 +234,71 @@ Expected expections
 ```
 ***
 ### `GET /api/v2/groups/:groupId/disciplines`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+
+Response body
+
+```typescript
+{
+  disciplines:[{
+    id: string,
+    subjectName: string,
+  }]
+}
+```
+
+Expected expections
+
+```typescript
+```
 ***
 ### `GET /api/v2/groups/:groupId/disciplinesTeachers`
+Authorisation
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+
+Response body
+
+```typescript
+{
+  disciplines:[{
+    id: string,
+    subjectName: string,
+    teaher: string,
+  }]
+}
+```
+
+Expected expections
+
+```typescript
+```
 ***
 ### `POST /api/v2/groups/:groupId/addEmails`
 Authorisation
