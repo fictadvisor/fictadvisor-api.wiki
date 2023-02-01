@@ -131,7 +131,7 @@ Bearer <JWT RefreshToken>
 ```
 
 *** 
-### `DELETE /questions/:questionId/roles/:role`
+### `DELETE v2/questions/:questionId/roles/:role`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -156,7 +156,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `GET /:disciplineTeacherId/questions`
+### `GET v2/:disciplineTeacherId/questions`
 **Authorization**
 ```ts
 
