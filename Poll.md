@@ -4,7 +4,7 @@
 * [Видалити питання](#delete-v2questionsquestionid)
 * [Оновити питання ](#patch-v2questionsquestionid)
 * [Присвоїти роль питанню](#post-v2questionsquestionidroles)
-* [Видалити роль у питання](#delete-v2questionsquestionidrolesrole)
+* [Видалити роль в питання](#delete-v2questionsquestionidrolesrole)
 * [Отримати питання за id викладача дисципліни](#get-v2disciplineteacheridquestions)
 * [Надіслати відповіді](#post-v2disciplineteacheridanswers)
 # Endpoints
