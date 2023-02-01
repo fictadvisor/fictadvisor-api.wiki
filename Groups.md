@@ -1,13 +1,14 @@
 # Navigation
-* [Створити групу](#post-apiv2groups)
-* [Оновити групу](#patch-apiv2groupsgroupid)
-* [Видалити групу](#delete-apiv2groupsgroupid)
-* [Отримати групу](#get-apiv2groupsgroupid)
-* [Отримати відсортовані групи](#get-apiv2groups)
-* [Отримати студентів групи](#get-apiv2groupsgroupidstudents)
-* [Отримати старосту групи](#get-apiv2groupsgroupidcaptain)
-* [Отримати дисципліни групи](#get-apiv2groupsgroupiddisciplines)
-* [Отримати дисципліни з вчителями групи](#get-apiv2groupsgroupiddisciplinesteachers)
+* [Створити групу](#post-v2groups)
+* [Оновити групу](#patch-v2groupsgroupid)
+* [Видалити групу](#delete-v2groupsgroupid)
+* [Отримати групу](#get-v2groupsgroupid)
+* [Отримати відсортовані групи](#get-v2groups)
+* [Отримати студентів групи](#get-v2groupsgroupidstudents)
+* [Отримати старосту групи](#get-v2groupsgroupidcaptain)
+* [Отримати дисципліни групи](#get-v2groupsgroupiddisciplines)
+* [Отримати дисципліни з вчителями групи](#get-v2groupsgroupiddisciplinesteachers)
+* [Отримати неперевірених студентів старостою](#get-v2groupsgroupidunverifiedstudents)
 * [Додати пошти нових користувачів до групи](#post-v2groupsgroupidaddemails)
 * [Підтвердити належність студента до групи](#patch-v2groupsgroupidverifyuserId)
 * [Надати чи забрати роль модератора групи](#patch-v2groupsgroupidswitchuserId)
@@ -327,6 +328,45 @@ Response body
       avatar: string,
     }[]
   }[]
+}
+```
+
+Expected expections
+
+```typescript
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
+```
+***
+### `GET /v2/groups/:groupId/unverifiedStudents`
+Authorization
+
+```typescript
+Bearer <JWT AccessToken>
+```
+
+Request options
+
+```typescript
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+
+Response body
+
+```typescript
+{
+  students: {
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    email: string,
+    avatar: string,
+    id: string,
+  }[] 
 }
 ```
 
