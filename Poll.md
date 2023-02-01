@@ -1,6 +1,6 @@
 # Navigation
-[Отримати питання](get-v2questionsquestionid)
-[Надіслати питання](post-v2questions)
+* [Отримати питання](get-v2questionsquestionid)
+* [Надіслати питання](post-v2questions)
 # Endpoints
 
 
