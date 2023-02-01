@@ -27,7 +27,8 @@
 ```
 **Response body**
 ```ts
-  question: {
+{
+  body: {
     id: string,
     category: string,
     name: string,
@@ -37,6 +38,7 @@
     criteria: string,
     type: 'TEXT' | 'SCALE' | 'TOGGLE',
   }  
+}
 ```
 
 **Expected exceptions**
