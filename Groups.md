@@ -207,6 +207,7 @@ Response body
     email: string,
     avatar: string,
     role: string,
+    id: string,
   }[]
 }
 ```
@@ -246,6 +247,7 @@ Response body
     email: string,
     username: string,
     avatar: string,
+    id: string,
   }
 }
 ```
