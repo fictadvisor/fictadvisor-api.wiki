@@ -4,6 +4,7 @@
 ### `GET /v2/questions/:questionId`
 **Authorization**
 ```ts
+
 ```
 **Request options**
 ```ts
@@ -28,6 +29,15 @@
   }  
 }
 ```
+
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
 ***
 ### `POST v2/questions`
-**Authorisation**
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
