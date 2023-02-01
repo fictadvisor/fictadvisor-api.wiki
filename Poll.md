@@ -41,3 +41,14 @@
 ```ts
 Bearer <JWT RefreshToken>
 ```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+```
