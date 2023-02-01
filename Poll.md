@@ -12,7 +12,7 @@
 # Endpoints
 
 
-### `GET /v2/questions/:questionId`
+### `GET /v2/poll/questions/:questionId`
 **Authorization**
 ```ts
 
@@ -76,7 +76,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `DELETE v2/questions/:questionId`
+### `DELETE v2/poll/questions/:questionId`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -99,7 +99,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `PATCH v2/questions/:questionId`
+### `PATCH v2/poll/questions/:questionId`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -128,7 +128,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `POST v2/questions/:questionId/roles`
+### `POST v2/poll/questions/:questionId/roles`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -156,7 +156,7 @@ Bearer <JWT RefreshToken>
 ```
 
 *** 
-### `DELETE v2/questions/:questionId/roles/:role`
+### `DELETE v2/poll/questions/:questionId/roles/:role`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -181,7 +181,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `GET v2/:disciplineTeacherId/questions`
+### `GET v2/disciplineTeachers/:disciplineTeacherId/questions`
 **Authorization**
 ```ts
 
@@ -220,7 +220,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### POST `v2/:disciplineTeacherId/answers`
+### POST `v2/disciplineTeachers/:disciplineTeacherId/answers`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
