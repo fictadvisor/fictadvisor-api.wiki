@@ -1,5 +1,5 @@
 # Navigation
-* [Отримати питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#get-v2questionsquestionid)
+* [Отримати питання ](#get-v2questionsquestionid)
 * [Надіслати питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#post-v2questions)
 * [Видалити питання](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#delete-v2questionsquestionid)
 * [Оновити питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#patch-v2questionsquestionid)
