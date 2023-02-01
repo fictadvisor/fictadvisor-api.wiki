@@ -51,4 +51,55 @@ Bearer <JWT RefreshToken>
 ```
 **Response body**
 ```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
+***
+### `DELETE v2/questions`
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
+***
+### `PATCH v2/questions`
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
 ```
