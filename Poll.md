@@ -149,4 +149,5 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
+400 InvalidEntityIdException: 'questionRole with such id is not found'
 ```
