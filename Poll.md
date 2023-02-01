@@ -247,6 +247,7 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'disciplineTeacher with such id is not found'
+
 400 ExcessiveAnswerException: 'There are excessive answers in the request'
 400 NotEnoughAnswersException 'There are not enough answers'
 400 AlreadyAnsweredException 'This question is already answered'
