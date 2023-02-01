@@ -1,12 +1,12 @@
 # Navigation
-* [Отримати питання ](#get-v2questionsquestionid)
+* [Отримати питання ](#get-v2pollquestionsquestionid)
 * [Отримати питання за id викладача дисципліни](#get-v2disciplineteacheridquestions)
-* [Надіслати питання ](#post-v2questions)
-* [Видалити питання](#delete-v2questionsquestionid)
-* [Оновити питання ](#patch-v2questionsquestionid)
+* [Надіслати питання ](#post-v2pollquestions)
+* [Видалити питання](#delete-v2pollquestionsquestionid)
+* [Оновити питання ](#patch-v2pollquestionsquestionid)
 ---
-* [Додати роль питанню](#post-v2questionsquestionidroles)
-* [Видалити роль в питанні](#delete-v2questionsquestionidrolesrole)
+* [Додати роль питанню](#post-v2pollquestionsquestionidroles)
+* [Видалити роль в питанні](#delete-v2pollquestionsquestionidrolesrole)
 ---
 * [Надіслати відповіді](#post-v2disciplineteacheridanswers)
 # Endpoints
@@ -45,7 +45,7 @@
 ```
 
 ***
-### `POST v2/questions`
+### `POST v2/poll/questions`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
