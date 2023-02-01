@@ -348,7 +348,12 @@ Request options
 
 ```typescript
 {
-emails: string[]
+  params: {
+    groupId: string,
+  },
+  body: {
+    emails: string[]
+  },
 }
 ```
 
@@ -356,10 +361,10 @@ Response body
 
 ```typescript
 {
-users: {[
-  id: srting,
-  email: string,
-  ]}
+  users: {
+    id: srting,
+    email: string,
+  }[]
 }
 ```
 
@@ -367,6 +372,7 @@ Expected expections
 
 ```typescript
 403 NoPermissonException
+400 InvalidParamsException: groupId
 ```
 ***
 ### `PATCH /v2/groups/:groupId/verify/:userId`
@@ -380,7 +386,13 @@ Request options
 
 ```typescript
 {
-state: State
+  params: {
+    groupId: string,
+    userId: string,
+  },
+  body: {
+    state: State
+  },
 }
 ```
 
@@ -394,6 +406,8 @@ Expected expections
 
 ```typescript
 403 NoPermissonException
+400 InvalidParamsException: groupId
+400 InvalidEntityIdException: userId
 ```
 ***
 ### `PATCH /v2/groups/:groupId/switch/:userId`
@@ -407,7 +421,13 @@ Request options
 
 ```typescript
 {
-roleName: RoleName
+  params: {
+    groupId: string,
+    userId: string,
+  },
+  body: {
+    roleName: RoleName
+  },
 }
 ```
 
@@ -421,6 +441,8 @@ Expected expections
 
 ```typescript
 403 NoPermissonException
+400 InvalidParamsException: groupId
+400 InvalidEntityIdException: userId
 ```
 ***
 ### `DELETE /api/v2/groups/:groupId/remove/:userId`
@@ -433,6 +455,12 @@ Bearer <JWT AccessToken>
 Request options
 
 ```typescript
+{
+  params: {
+    groupId: string,
+    userId: string,
+  },
+}
 
 ```
 
@@ -446,4 +474,6 @@ Expected expections
 
 ```typescript
 403 NoPermissonException
+400 InvalidParamsException: groupId
+400 InvalidEntityIdException: userId
 ```
