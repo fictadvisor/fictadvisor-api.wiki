@@ -1,6 +1,6 @@
 # Navigation
 * [Отримати питання ](#get-v2pollquestionsquestionid)
-* [Отримати питання за id викладача дисципліни](#get-v2disciplineteacheridquestions)
+* [Отримати питання за id викладача дисципліни](#get-v2disciplineteachersdisciplineteacheridquestions)
 * [Надіслати питання ](#post-v2pollquestions)
 * [Видалити питання](#delete-v2pollquestionsquestionid)
 * [Оновити питання ](#patch-v2pollquestionsquestionid)
@@ -8,7 +8,7 @@
 * [Додати роль питанню](#post-v2pollquestionsquestionidroles)
 * [Видалити роль в питанні](#delete-v2pollquestionsquestionidrolesrole)
 ---
-* [Надіслати відповіді](#post-v2disciplineteacheridanswers)
+* [Надіслати відповіді](#post-v2disciplineteachersdisciplineteacheridanswers)
 # Endpoints
 
 
