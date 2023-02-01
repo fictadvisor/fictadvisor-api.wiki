@@ -194,6 +194,7 @@ Bearer <JWT RefreshToken>
 ```
 **Response body**
 ```ts
+{
   teacher: string,
   subject: string,
   categories: {
@@ -206,8 +207,9 @@ Bearer <JWT RefreshToken>
       description: string,
       type: string,
       isRequired: boolean,
-    }[]
-  }[]
+    }[],
+  }[],
+}
 ```
 
 **Expected exceptions**
