@@ -232,7 +232,16 @@ Bearer <JWT RefreshToken>
     disciplineTeacherId: string,
   }
   request: {
-    
+    user: {
+      id: string,
+      email: string,
+      username?: string,
+      avatar?: string,
+      password?: string,
+      telegramId?: number,
+      lastPasswordChanged: string,
+      state: 'APPROVED' | 'PENDING' | 'DECLINED',
+    }
   }
   body: {
     answers: {
