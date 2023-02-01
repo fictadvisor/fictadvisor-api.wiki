@@ -1,3 +1,6 @@
+# Navigation
+[Отримати питання](get-v2questions:questionid)
+
 # Endpoints
 
 
