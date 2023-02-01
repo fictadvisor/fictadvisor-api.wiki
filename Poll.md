@@ -192,3 +192,36 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
+### POST `v2/:disciplineTeacherId/answers`
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  question: {
+    id: string,
+    category: string,
+    name: string,
+    description: string,
+    text: string,
+    isRequired: boolean,
+    criteria: string,
+    type: QuestionType,
+  }  
+}
+```
+
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
