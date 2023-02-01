@@ -13,7 +13,7 @@
 * [Надати чи забрати роль модератора групи](#patch-apiv2groupsgroupidswitchuserId)
 * [Видалити студента з групи](#delete-apiv2groupsgroupidremoveuserId)
 # Endpoints
-### `POST /api/v2/groups`
+### `POST /v2/groups`
 Authorization
 
 ```typescript
@@ -38,13 +38,13 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
+403 NoPermissionException: You need permission for this
 400 InvalidBodyException: Proper name is expected
 ```
 
 ***
 
-### `PATCH /api/v2/groups/:groupId`
+### `PATCH /v2/groups/:groupId`
 
 Authorization
 
@@ -73,12 +73,12 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
+403 NoPermissionException: You need permission for this
 400 InvalidBodyException: Proper name is expected
-400 InvalidParamsExeption: groupId
+400 InvalidParamsException: groupId
 ```
 ***
-### `DELETE /api/v2/groups/:groupId`
+### `DELETE /v2/groups/:groupId`
 Authorization
 
 ```typescript
@@ -103,11 +103,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
-400 InvalidParamsExeption: groupId
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
 ```
 ***
-### `GET /api/v2/groups/:groupId` 
+### `GET /v2/groups/:groupId` 
 Authorization
 
 ```typescript
@@ -136,10 +136,10 @@ Response body
 Expected expections
 
 ```typescript
-400 InvalidParamsExeption: groupId
+400 InvalidParamsException: groupId
 ```
 ***
-### `GET /api/v2/groups`
+### `GET /v2/groups`
 Authorization
 
 ```typescript
@@ -179,7 +179,7 @@ Expected expections
 400 InvalidQueryException: wrong order value
 ```
 ***
-### `GET /api/v2/groups/:groupId/students`
+### `GET /v2/groups/:groupId/students`
 Authorization
 
 ```typescript
@@ -214,11 +214,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
-400 InvalidParamsExeption: groupId
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
 ```
 ***
-### `GET /api/v2/groups/:groupId/captain`
+### `GET /v2/groups/:groupId/captain`
 Authorization
 
 ```typescript
@@ -253,11 +253,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
-400 InvalidParamsExeption: groupId
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
 ```
 ***
-### `GET /api/v2/groups/:groupId/disciplines`
+### `GET /v2/groups/:groupId/disciplines`
 Authorization
 
 ```typescript
@@ -288,11 +288,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
-400 InvalidParamsExeption: groupId
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
 ```
 ***
-### `GET /api/v2/groups/:groupId/disciplinesTeachers`
+### `GET /v2/groups/:groupId/disciplinesTeachers`
 Authorization
 
 ```typescript
@@ -316,7 +316,7 @@ Response body
   disciplines: {
     id: string,
     subjectName: string,
-    teahers:{
+    teachers: {
       id: string,
       firstName: string,
       middleName: string,
@@ -331,11 +331,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissionExeption: You need permission for this
-400 InvalidParamsExeption: groupId
+403 NoPermissionException: You need permission for this
+400 InvalidParamsException: groupId
 ```
 ***
-### `POST /api/v2/groups/:groupId/addEmails`
+### `POST /v2/groups/:groupId/addEmails`
 Authorisation
 
 ```typescript
@@ -364,11 +364,11 @@ users: {[
 Expected expections
 
 ```typescript
-403 NoPermissonExeption
+403 NoPermissonException
 ```
 ***
-### `PATCH /api/v2/groups/:groupId/verify/:userId`
-Authorisation
+### `PATCH /v2/groups/:groupId/verify/:userId`
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -391,11 +391,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption
+403 NoPermissonException
 ```
 ***
-### `PATCH /api/v2/groups/:groupId/switch/:userId`
-Authorisation
+### `PATCH /v2/groups/:groupId/switch/:userId`
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -418,11 +418,11 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption
+403 NoPermissonException
 ```
 ***
 ### `DELETE /api/v2/groups/:groupId/remove/:userId`
-Authorisation
+Authorization
 
 ```typescript
 Bearer <JWT AccessToken>
@@ -443,5 +443,5 @@ Response body
 Expected expections
 
 ```typescript
-403 NoPermissonExeption
+403 NoPermissonException
 ```
