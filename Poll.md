@@ -52,6 +52,15 @@ Bearer <JWT RefreshToken>
   params: {
     questionId: string,
   }
+  body: {
+     category: string,
+     type: QuestionType,
+     name: string,
+     text: string,
+     criteria?: string,
+     description?: string,
+     isRequired?: boolean,
+  }
 }
 ```
 **Response body**
@@ -98,6 +107,12 @@ Bearer <JWT RefreshToken>
   params: {
     questionId: string,
   }
+  body:{
+     text?: string,
+     name?: string,
+     criteria?: string,
+     type?: QuestionType,
+  }
 }
 ```
 **Response body**
@@ -120,6 +135,11 @@ Bearer <JWT RefreshToken>
 {
   params: {
     questionId: string,
+  }
+  body:{
+    role: TeacherRole,  
+    isShown: boolean,
+    isRequired: boolean,
   }
 }
 ```
@@ -207,6 +227,12 @@ Bearer <JWT RefreshToken>
 {
   params: {
     disciplineTeacherId: string,
+  }
+  body: {
+    answers: {
+      questionId: string; 
+      value: string;
+    }[]
   }
 }
 ```
