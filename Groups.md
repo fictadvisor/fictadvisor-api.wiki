@@ -8,10 +8,10 @@
 * [Отримати старосту групи](#get-apiv2groupsgroupidcaptain)
 * [Отримати дисципліни групи](#get-apiv2groupsgroupiddisciplines)
 * [Отримати дисципліни з вчителями групи](#get-apiv2groupsgroupiddisciplinesteachers)
-* [Додати пошти нових користувачів до групи](#post-apiv2groupsgroupidaddemails)
-* [Підтвердити належність студента до групи](#patch-apiv2groupsgroupidverifyuserId)
-* [Надати чи забрати роль модератора групи](#patch-apiv2groupsgroupidswitchuserId)
-* [Видалити студента з групи](#delete-apiv2groupsgroupidremoveuserId)
+* [Додати пошти нових користувачів до групи](#post-v2groupsgroupidaddemails)
+* [Підтвердити належність студента до групи](#patch-v2groupsgroupidverifyuserId)
+* [Надати чи забрати роль модератора групи](#patch-v2groupsgroupidswitchuserId)
+* [Видалити студента з групи](#delete-v2groupsgroupidremoveuserId)
 # Endpoints
 ### `POST /v2/groups`
 Authorization
@@ -445,7 +445,7 @@ Expected expections
 400 InvalidEntityIdException: userId
 ```
 ***
-### `DELETE /api/v2/groups/:groupId/remove/:userId`
+### `DELETE /v2/groups/:groupId/remove/:userId`
 Authorization
 
 ```typescript
