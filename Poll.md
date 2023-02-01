@@ -59,7 +59,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `DELETE v2/questions`
+### `DELETE v2/questions/:questionId`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -82,7 +82,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### `PATCH v2/questions`
+### `PATCH v2/questions/:questionId`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
@@ -92,6 +92,53 @@ Bearer <JWT RefreshToken>
 {
   params: {
     questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
+***
+### `POST v2/questions/:questionId/roles`
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
+*** 
+### `DELETE /questions/:questionId/roles/:role`
+**Authorization**
+```ts
+Bearer <JWT RefreshToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    questionId: string,
+    role: TeacherRole,
   }
 }
 ```
