@@ -27,7 +27,6 @@
 ```
 **Response body**
 ```ts
-{
   question: {
     id: string,
     category: string,
@@ -38,7 +37,6 @@
     criteria: string,
     type: 'TEXT' | 'SCALE' | 'TOGGLE',
   }  
-}
 ```
 
 **Expected exceptions**
@@ -196,7 +194,6 @@ Bearer <JWT RefreshToken>
 ```
 **Response body**
 ```ts
-{
   teacher: string,
   subject: string,
   categories: {
@@ -211,7 +208,6 @@ Bearer <JWT RefreshToken>
       isRequired: boolean,
     }[]
   }[]
-}
 ```
 
 **Expected exceptions**
@@ -220,7 +216,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-### POST `v2/disciplineTeachers/:disciplineTeacherId/answers`
+### `POST v2/disciplineTeachers/:disciplineTeacherId/answers`
 **Authorization**
 ```ts
 Bearer <JWT RefreshToken>
