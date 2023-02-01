@@ -1,16 +1,16 @@
 # Navigation
 - [Верифікувати статус студента](#patch-v2usersuserIdverifyStudent)
 - [Верифікувати статус супергероя](#patch-v2usersuserIdverifySuperhero)
-- [Видалити юзера](#)
-- [Поновити юзера](#)
-- [Отримати усі контакти юзера](#)
-- [Створити контакт](#)
-- [Поновити контакт](#)
-- [Видалити контакт](#)
-- [Видалити студента](#)
-- [Поновити студента](#)
-- [Отримати юзера для телеграму](#)
-- [Отримати юезра для нього ж самого](#)
+- [Видалити юзера](#delete-v2usersuserid)
+- [Поновити юзера](#patch-v2usersuserid)
+- [Отримати усі контакти юзера](#get-v2usersuseridcontacts)
+- [Створити контакт](#post-v2usersuseridcontacts)
+- [Поновити контакт](#patch-v2usersuseridcontactsname)
+- [Видалити контакт](#delete-v2usersuseridcontactsname)
+- [Видалити студента](#delete-v2usersuseridstudent)
+- [Поновити студента](#patch-v2usersuseridstudent)
+- [Отримати юзера для телеграму](#get-v2usersuseridtelegram)
+- [Отримати юезра для нього ж самого](#get-v2usersuserid)
 # Endpoints
 
 ***
