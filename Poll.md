@@ -36,7 +36,7 @@
     text: string,
     isRequired: boolean,
     criteria: string,
-    type: QuestionType,
+    type: 'TEXT' | 'SCALE' | 'TOGGLE',
   }  
 }
 ```
@@ -57,7 +57,7 @@ Bearer <JWT RefreshToken>
 {
    body: {
      category: string,
-     type: QuestionType,
+     type: TEXT | SCALE | TOGGLE,
      name: string,
      text: string,
      criteria?: string,
@@ -114,7 +114,7 @@ Bearer <JWT RefreshToken>
      text?: string,
      name?: string,
      criteria?: string,
-     type?: QuestionType,
+     type?: TEXT | SCALE | TOGGLE,
   }
 }
 ```
