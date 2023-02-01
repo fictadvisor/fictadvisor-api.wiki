@@ -151,3 +151,44 @@ Bearer <JWT RefreshToken>
 400 InvalidEntityIdException: 'question with such id is not found'
 400 InvalidEntityIdException: 'questionRole with such id is not found'
 ```
+
+***
+###   GET `/:disciplineTeacherId/questions`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params: {
+    disciplineId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  teacher: string,
+  subject: string,
+  categories: {
+    name: string,
+    count: number,
+    questions: {
+      id: string,
+      name: string,
+      text: string,
+      description: string,
+      type: string,
+      isRequired: boolean,
+    }[]
+  }[]
+}
+```
+
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'question with such id is not found'
+```
+
+***
