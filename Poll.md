@@ -53,10 +53,7 @@ Bearer <JWT RefreshToken>
 **Request options**
 ```ts
 {
-  params: {
-    questionId: string,
-  }
-  body: {
+   body: {
      category: string,
      type: QuestionType,
      name: string,
