@@ -228,6 +228,9 @@ Bearer <JWT RefreshToken>
   params: {
     disciplineTeacherId: string,
   }
+  request: {
+    
+  }
   body: {
     answers: {
       questionId: string; 
