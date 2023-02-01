@@ -201,27 +201,16 @@ Bearer <JWT RefreshToken>
 ```ts
 {
   params: {
-    questionId: string,
+    disciplineTeacherId: string,
   }
 }
 ```
 **Response body**
 ```ts
-{
-  question: {
-    id: string,
-    category: string,
-    name: string,
-    description: string,
-    text: string,
-    isRequired: boolean,
-    criteria: string,
-    type: QuestionType,
-  }  
-}
+
 ```
 
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: 'question with such id is not found'
+400 InvalidEntityIdException: 'disciplineTeacher with such id is not found'
 ```
