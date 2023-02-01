@@ -27,4 +27,7 @@
     type: QuestionType,
   }  
 }
+```
+***
 ### `POST v2/questions`
+**Authorisation**
