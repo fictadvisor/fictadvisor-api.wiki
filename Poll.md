@@ -156,7 +156,7 @@ Bearer <JWT RefreshToken>
 ```
 
 ***
-###   GET `/:disciplineTeacherId/questions`
+### `GET /:disciplineTeacherId/questions`
 **Authorization**
 ```ts
 
