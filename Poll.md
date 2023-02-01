@@ -1,4 +1,5 @@
 # Navigation
+* [Отримати питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#get-v2questionsquestionid)
 * [Отримати питання](get-v2questionsquestionid)
 * [Надіслати питання](post-v2questions)
 # Endpoints
