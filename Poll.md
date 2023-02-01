@@ -140,7 +140,7 @@ Bearer <JWT RefreshToken>
     questionId: string,
   }
   body:{
-    role: TeacherRole,  
+    role: 'LECTURER' | 'LABORANT' | 'PRACTICIAN',  
     isShown: boolean,
     isRequired: boolean,
   }
