@@ -1,8 +1,8 @@
 # Navigation
 * [Отримати питання ](#get-v2questionsquestionid)
-* [Надіслати питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#post-v2questions)
-* [Видалити питання](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#delete-v2questionsquestionid)
-* [Оновити питання ](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll#patch-v2questionsquestionid)
+* [Надіслати питання ](#post-v2questions)
+* [Видалити питання](#delete-v2questionsquestionid)
+* [Оновити питання ](#patch-v2questionsquestionid)
 # Endpoints
 
 
