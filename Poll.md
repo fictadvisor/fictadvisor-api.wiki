@@ -73,6 +73,8 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -96,6 +98,8 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -125,6 +129,8 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -153,6 +159,8 @@ Bearer <JWT RefreshToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 *** 
@@ -178,6 +186,8 @@ Bearer <JWT RefreshToken>
 ```ts
 400 InvalidEntityIdException: 'question with such id is not found'
 400 InvalidEntityIdException: 'questionRole with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -251,4 +261,6 @@ Bearer <JWT RefreshToken>
 400 ExcessiveAnswerException: 'There are excessive answers in the request'
 400 NotEnoughAnswersException 'There are not enough answers'
 400 AlreadyAnsweredException 'This question is already answered'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
