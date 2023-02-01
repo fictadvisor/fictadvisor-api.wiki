@@ -5,7 +5,7 @@
 * [Видалити питання](#delete-v2questionsquestionid)
 * [Оновити питання ](#patch-v2questionsquestionid)
 ---
-* [Присвоїти роль питанню](#post-v2questionsquestionidroles)
+* [Додати роль питанню](#post-v2questionsquestionidroles)
 * [Видалити роль в питанні](#delete-v2questionsquestionidrolesrole)
 ---
 * [Надіслати відповіді](#post-v2disciplineteacheridanswers)
