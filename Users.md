@@ -1,6 +1,7 @@
 # Navigation
 - [Верифікувати статус студента](#patch-v2usersuserIdverifyStudent)
 - [Верифікувати статус супергероя](#patch-v2usersuserIdverifySuperhero)
+- [Запит на оновлення групи](#patch-v2usersuserIdrequestNewGroup)
 - [Видалити юзера](#delete-v2usersuserid)
 - [Поновити юзера](#patch-v2usersuserid)
 - [Отримати усі контакти юзера](#get-v2usersuseridcontacts)
@@ -57,6 +58,33 @@
 ```
 **Expected exceptions**
 ```ts
+```
+
+***
+### 'PATCH /v2/users/:userId/requestNewGroup'
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    userId: string,
+  },
+  body: {
+    groupId: string,
+    isCaptain: bool,
+  }
+}
+```
+**Response body**
+```ts
+
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: userID
 ```
 
 ***
