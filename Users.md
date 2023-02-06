@@ -61,7 +61,7 @@
 ```
 
 ***
-### 'PATCH /v2/users/:userId/requestNewGroup'
+### `PATCH /v2/users/:userId/requestNewGroup`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
