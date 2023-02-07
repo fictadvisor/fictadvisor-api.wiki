@@ -84,7 +84,9 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+400 InvalidParamException: userID
+400 InvalidBodyException: 'groupId can not be empty'
+400 InvalidBodyException: 'isCaptain can not be empty'
 ```
 
 ***
