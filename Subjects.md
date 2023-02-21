@@ -91,7 +91,7 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'name is too short (min: 5)'
 400 InvalidBodyException: 'name is too long (max: 150)'
 400 InvalidBodyException: 'name can not be empty'
-400 InvalidBodyException: 'name is incorrect (a-zA-Z0-9A-Я(укр.)\-' )(/+.,")'
+400 InvalidBodyException: 'name is incorrect (a-zA-Z0-9A-Я(укр.)\-\' )(/+.,")'
 ```
 
 ***
