@@ -7,4 +7,4 @@
 - [Security](https://github.com/fictadvisor/fictadvisor-api/wiki/Security)
 - [Poll](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll)
 - [Schedule](https://github.com/fictadvisor/fictadvisor-api/wiki/Schedule)
-- [Student'sResources](https://github.com/fictadvisor/fictadvisor-api/wiki/Student's-resources)
+- [Student's resources](https://github.com/fictadvisor/fictadvisor-api/wiki/Student's-resources)
