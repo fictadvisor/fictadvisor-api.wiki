@@ -1,6 +1,7 @@
 # Navigation
 - [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Отримати всі ролі викладача](#get-v2teachersteacherIdroles)
+- [Отримати всі пердмети викладача](#get-v2teachersteacherIdsubjects)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2teachersteacherId)
@@ -17,7 +18,6 @@
 ### `GET /v2/teachers`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -55,7 +55,6 @@ Bearer <JWT AccessToken>
 ### `GET /v2/teachers/:teacherId/roles`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -77,10 +76,36 @@ Bearer <JWT AccessToken>
 ```
 
 ***
+### `GET /v2/teachers/:teacherId/subjects`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params:{
+    teacherId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  subjects: {
+    id: string,
+    name: string,
+  }[],
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+```
+
+***
 ### `GET /v2/teachers/:teacherId`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -239,7 +264,6 @@ Bearer <JWT AccessToken>
 ### `GET /v2/teachers/:teacherId/contacts`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -269,7 +293,6 @@ Bearer <JWT AccessToken>
 ### `GET /v2/teachers/:teacherId/contacts/:name`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
