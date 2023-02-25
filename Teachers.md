@@ -2,6 +2,7 @@
 - [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Отримати всі ролі викладача](#get-v2teachersteacherIdroles)
 - [Отримати всі пердмети викладача](#get-v2teachersteacherIdsubjects)
+- [Отримати оцінки викладача](#delete-v2teachersteacherIdmarks)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2teachersteacherId)
@@ -96,6 +97,38 @@
     name: string,
   }[],
 }
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+```
+
+***
+### `GET /v2/teachers/:teacherId/marks`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    teacherId: string,
+  },
+  query: {
+    subjectId?: string,
+    year?: number,
+    semester?: number,
+  }
+}
+```
+**Response body**
+```ts
+{
+  name: string,
+  amount: number,
+  type: 'PERCENT' | 'AMOUNT' | 'TEXT',
+  mark: number,
+}[]
 ```
 **Expected exceptions**
 ```ts
