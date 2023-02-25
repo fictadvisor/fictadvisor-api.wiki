@@ -37,7 +37,9 @@
 ```
 **Expected exceptions**
 ```ts
-400 InvalidParamException: 'wrong value for order' 
+400 InvalidQueryException: 'page must be a number'
+400 InvalidQueryException: 'pageSize must be a number'
+400 InvalidQueryException: 'wrong value for order'
 ```
 
 ### `GET /v2/subjects/:subjectId`
@@ -62,9 +64,41 @@
 ```
 **Expected exceptions**
 ```ts
+400 InvalidEntityIdException: 'subject'
 ```
 
 ***
+### `GET /v2/subjects/:subjectId/teachers`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params: {
+    subjectId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+    subjectName: string,
+    teachers: {
+            id: string,
+            firstName: string,
+            middleName: string,
+            lastName: string,
+            avatar: string,
+            roles: string[]
+    }[]
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'subject'
+```
 
 ***
 ### `POST /v2/subjects`
@@ -92,7 +126,7 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'name is too short (min: 5)'
 400 InvalidBodyException: 'name is too long (max: 150)'
 400 InvalidBodyException: 'name can not be empty'
-400 InvalidBodyException: 'name is incorrect (a-zA-Z0-9A-Я(укр.)\-\' )(/+.,")'
+400 InvalidBodyException: 'name is incorrect (a-zA-Z0-9A-Я(укр.)\-\\' )(/+.,")'
 ```
 
 ***
@@ -123,39 +157,6 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'name is too long (max: 150)'
 400 InvalidBodyException: 'name can not be empty'
 400 InvalidBodyException: 'name is incorrect (a-zA-Z0-9A-Я(укр.)\\-\' )(/+.,")'
-```
-
-***
-### `GET /v2/subjects/:subjectId/teachers`
-**Authorization**
-```ts
-
-```
-**Request options**
-```ts
-{
-  params: {
-    subjectId: string,
-  }
-}
-```
-**Response body**
-```ts
-{
-  subjectName: string,
-  teachers: {
-    id: string,
-    firstName: string,
-    middleName: string,
-    lastName: string,
-    avatar: string,
-    roles: string[]
-  }[]
-}
-```
-**Expected exceptions**
-```ts
-400 InvalidParamException: 'subjectId'
 ```
 
 ***
