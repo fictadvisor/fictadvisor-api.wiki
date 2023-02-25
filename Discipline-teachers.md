@@ -19,7 +19,7 @@ Bearer <JWT AccessToken>
     user: {
       id: string,
     }
-  },
+  }
 }
 ```
 **Response body**
