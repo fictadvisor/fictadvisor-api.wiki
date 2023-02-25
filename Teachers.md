@@ -295,7 +295,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `POST /v2/teachers/:teacherId/contacts/`
+### `POST /v2/teachers/:teacherId/contacts`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
