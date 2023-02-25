@@ -34,13 +34,13 @@ Bearer <JWT AccessToken>
 **Response body**
 ```ts
 {
-  teachers:{
-  id: string,
-  firstName: string,
-  middleName: string,
-  lastName: string,
-  description: string,
-  avatar: string,
+  teachers: {
+    id: string,
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    description: string,
+    avatar: string,
   }[]
 }
 ```
@@ -73,7 +73,7 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: `teacher with such id is not found`
+400 InvalidEntityIdException: 'teacher with such id is not found'
 ```
 
 ***
@@ -99,11 +99,18 @@ Bearer <JWT AccessToken>
   lastName: string,
   description: string,
   avatar: string,
+  roles: string[],
+  contacts: {
+    link: string, 
+    id: string, 
+    name: string, 
+    displayName: string
+  }[],
 }
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: `teacher with such id is not found`
+400 InvalidEntityIdException: 'teacher with such id is not found'
 ```
 
 ***
@@ -126,20 +133,30 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
+{
+  id: strng,
+  firstName: string,
+  middleName?: string,
+  lastName: string,
+  description?: string,
+  avatar?: string,
+}
 ```
 **Expected exceptions**
 ```ts
-400 InvalidBodyException: 'firstName is too short (min: 2)'
-400 InvalidBodyException: 'firstName is too long (max: 40)'
-400 InvalidBodyException: 'firstName can not be empty'
+400 InvalidBodyException: 'FirstName is too short (min: 2)'
+400 InvalidBodyException: 'FirstName is too long (max: 40)'
+400 InvalidBodyException: 'FirstName can not be empty'
+400 InvalidBodyException: 'First name is incorrect (A-Я(укр.)\\-\' )'
 
-400 InvalidBodyException: 'middleName is too short (min: 2)'
-400 InvalidBodyException: 'middleName is too long (max: 40)'
+400 InvalidBodyException: 'MiddleName is too short (min: 2)'
+400 InvalidBodyException: 'MiddleName is too long (max: 40)'
+400 InvalidBodyException: 'Middle name is incorrect (A-Я(укр.)\\-\' )'
 
-400 InvalidBodyException: 'lastName is too short (min: 2)'
-400 InvalidBodyException: 'lastName is too long (max: 40)'
-400 InvalidBodyException: 'lastName can not be empty'
+400 InvalidBodyException: 'LastName is too short (min: 2)'
+400 InvalidBodyException: 'LastName is too long (max: 40)'
+400 InvalidBodyException: 'LastName can not be empty'
+400 InvalidBodyException: 'Last name is incorrect (A-Я(укр.)\\-\' )'
 
 400 InvalidBodyException: 'description is too long (max: 400)'
 ```
@@ -168,20 +185,30 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
+{
+  id: strng,
+  firstName: string,
+  middleName?: string,
+  lastName: string,
+  description?: string,
+  avatar?: string,
+}
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityException: 'teacher with such id is not found'
+400 InvalidEntityIdException: 'teacher with such id is not found'
 
-400 InvalidBodyException: 'firstName is too short (min: 2)'
-400 InvalidBodyException: 'firstName is too long (max: 40)'
+400 InvalidBodyException: 'FirstName is too short (min: 2)'
+400 InvalidBodyException: 'FirstName is too long (max: 40)'
+400 InvalidBodyException: 'First name is incorrect (A-Я(укр.)\\-\' )'
 
-400 InvalidBodyException: 'middleName is too short (min: 2)'
-400 InvalidBodyException: 'middleName is too long (max: 40)'
+400 InvalidBodyException: 'MiddleName is too short (min: 2)'
+400 InvalidBodyException: 'MiddleName is too long (max: 40)'
+400 InvalidBodyException: 'Middle name is incorrect (A-Я(укр.)\\-\' )'
 
-400 InvalidBodyException: 'lastName is too short (min: 2)'
-400 InvalidBodyException: 'lastName is too long (max: 40)'
+400 InvalidBodyException: 'LastName is too short (min: 2)'
+400 InvalidBodyException: 'LastName is too long (max: 40)'
+400 InvalidBodyException: 'Last name is incorrect (A-Я(укр.)\\-\' )'
 
 400 InvalidBodyException: 'description is too long (max: 400)'
 ```
@@ -206,7 +233,7 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityException: 'teacher with such id is not found'
+400 InvalidEntityIdException: 'teacher with such id is not found'
 ```
 
 ***
@@ -227,14 +254,16 @@ Bearer <JWT AccessToken>
 ```ts
 {
   contacts:{
-    name: string,
-    value: string,
+    id: string, 
+    link: string, 
+    name: string, 
+    displayName: string,
   }[]
 }
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: `teacher with such id is not found`
+400 InvalidEntityIdException: 'teacher with such id is not found'
 ```
 
 ***
@@ -255,14 +284,14 @@ Bearer <JWT AccessToken>
 **Response body**
 ```ts
 {
-  name: string,
-  value: string,
+  name: string, 
+  displayName: string, 
+  link: string,
 }
 ```
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
-
 400 InvalidContactNameException: `сontact with such name is not found`
 ```
 
@@ -281,23 +310,35 @@ Bearer <JWT AccessToken>
 
   body:{
     name: string,
-    value: string,
+    displayName: string,
+    link: string,
   }
 }
 ```
 **Response body**
 ```ts
-
+{
+  id: string,
+  name: string, 
+  displayName: string, 
+  link: string,
+}
 ```
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
 
-400 InvalidBodyException: 'name is too long (max: 20)'
-400 InvalidBodyException: 'name can not be empty'
+400 InvalidBodyException: 'Name is too long (max: 100)'
+400 InvalidBodyException: 'Name me can not be empty'
+400 InvalidBodyException: 'Name is not correct (a-zA-Z0-9A-Я(укр.)\\-\' )'
 
-400 InvalidBodyException: 'value is too long (max: 100)'
-400 InvalidBodyException: 'value can not be empty'
+400 InvalidBodyException: 'Display name is too long (max: 100)'
+400 InvalidBodyException: 'Display name can not be empty'
+400 InvalidBodyException: 'Display name contains wrong symbols (ASCII only)'
+
+400 InvalidBodyException: 'Link is too long (max: 200)'
+400 InvalidBodyException: 'Link can not be empty'
+400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
 ```
 
 ***
@@ -315,8 +356,8 @@ Bearer <JWT AccessToken>
   }
 
   body:{
-    name?: string,
-    value?: string,
+    displayName?: string,
+    link?: string,
   }
 }
 ```
@@ -329,9 +370,11 @@ Bearer <JWT AccessToken>
 400 InvalidEntityIdException: 'teacher with such id is not found'
 400 InvalidContactNameException: `сontact with such name is not found`
 
-400 InvalidBodyException: 'name is too long (max: 20)'
+400 InvalidBodyException: 'Display name is too long (max: 100)'
+400 InvalidBodyException: 'Display name contains wrong symbols (ASCII only)'
 
-400 InvalidBodyException: 'value is too long (max: 100)'
+400 InvalidBodyException: 'Link is too long (max: 200)'
+400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
 ```
 
 ***
