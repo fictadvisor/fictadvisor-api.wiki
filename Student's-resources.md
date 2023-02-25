@@ -114,7 +114,7 @@ Bearer <JWT AccessToken>
 {  
   params: {
     resourceId: string,
-  }
+  },
   body: {
     name: string, 
     link?: string, 
