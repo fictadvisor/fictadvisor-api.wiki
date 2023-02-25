@@ -45,9 +45,9 @@ Bearer <JWT AccessToken>
       criteria: string,
       isRequired: boolean,
       text: string,
-      type: "TOGGLE" | "TEXT" | "SCALE",
+      type: 'TOGGLE' | 'TEXT' | 'SCALE',
       description: string,
-      display: "AMOUNT" | "PERCENT" | "TEXT",
+      display: 'AMOUNT' | 'PERCENT' | 'TEXT',
     }[],
   }[]
 }
