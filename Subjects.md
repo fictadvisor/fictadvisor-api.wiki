@@ -140,7 +140,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     subjectId: string,
-  }
+  },
   body: {
     name: string,
   }
