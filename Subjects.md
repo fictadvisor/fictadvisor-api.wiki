@@ -1,6 +1,6 @@
 # Navigation
-- [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати перелік всіх предметів](#get-v2subjects)
+- [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати викладачів предмету](#get-v2subjectssubjectIdteachers)
 - [Створити предмет](#post-v2subjects)
 - [Оновити предмет](#patch-v2subjectssubjectId)
