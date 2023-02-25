@@ -2,7 +2,7 @@
 - [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Отримати всі ролі викладача](#get-v2teachersteacherIdroles)
 - [Отримати всі пердмети викладача](#get-v2teachersteacherIdsubjects)
-- [Отримати оцінки викладача](#delete-v2teachersteacherIdmarks)
+- [Отримати оцінки викладача](#get-v2teachersteacherIdmarks)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2teachersteacherId)
