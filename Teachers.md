@@ -83,7 +83,7 @@
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
   }
 }
@@ -110,7 +110,7 @@
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
   }
 }
@@ -268,7 +268,7 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
   }
 }
@@ -276,7 +276,7 @@ Bearer <JWT AccessToken>
 **Response body**
 ```ts
 {
-  contacts:{
+  contacts: {
     id: string, 
     link: string, 
     name: string, 
@@ -297,7 +297,7 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
     name: string,
   }
@@ -326,11 +326,11 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
   }
 
-  body:{
+  body: {
     name: string,
     displayName: string,
     link: string,
@@ -372,11 +372,11 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
     name: string,
   },
-  body:{
+  body: {
     displayName?: string,
     link?: string,
   }
@@ -407,7 +407,7 @@ Bearer <JWT AccessToken>
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
     name: string,
   }
