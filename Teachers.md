@@ -14,7 +14,7 @@
 
 
 # Endpoints
-### `GET /v2/teachers/`
+### `GET /v2/teachers`
 **Authorization**
 ```ts
 Bearer <JWT AccessToken>
@@ -172,8 +172,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  }
-
+  },
   body: {
     firstName?: string,
     middleName?: string,
@@ -353,8 +352,7 @@ Bearer <JWT AccessToken>
   params:{
     teacherId: string,
     name: string,
-  }
-
+  },
   body:{
     displayName?: string,
     link?: string,
