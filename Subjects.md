@@ -7,31 +7,6 @@
 - [Видалити предмет](#delete-v2subjectssubjectId)
 
 # Endpoints
-### `GET /v2/subjects/:subjectId`
-**Authorization**
-```ts
-
-```
-**Request options**
-```ts
-{
-  params: {
-    subjectId: string,
-  }
-}
-```
-**Response body**
-```ts
-{
-  id: string,
-  name: string,
-}
-```
-**Expected exceptions**
-```ts
-```
-
-***
 ### `GET /v2/subjects`
 **Authorization**
 ```ts
@@ -64,6 +39,32 @@
 ```ts
 400 InvalidParamException: 'wrong value for order' 
 ```
+
+### `GET /v2/subjects/:subjectId`
+**Authorization**
+```ts
+
+```
+**Request options**
+```ts
+{
+  params: {
+    subjectId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  id: string,
+  name: string,
+}
+```
+**Expected exceptions**
+```ts
+```
+
+***
 
 ***
 ### `POST /v2/subjects`
