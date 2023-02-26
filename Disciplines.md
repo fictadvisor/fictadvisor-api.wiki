@@ -73,4 +73,6 @@ Bearer <JWT AccessToken>
 ```ts
 400 InvalidBodyException: 'Group id can not be empty'
 400 InvalidBodyException: 'Subject id can not be empty'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
