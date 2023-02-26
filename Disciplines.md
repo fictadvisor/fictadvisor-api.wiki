@@ -13,7 +13,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     disciplineId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -51,7 +51,7 @@ Bearer <JWT AccessToken>
     isSelective?: boolean,
     evaluatingSystem?: string,
     resource?: string,
-  }
+  },
 }
 ```
 **Response body**
