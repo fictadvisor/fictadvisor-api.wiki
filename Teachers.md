@@ -29,7 +29,7 @@
     search?: string,
     sort?: string,
     order?: 'asc' | 'desc',
-  }
+  },
 }
 ```
 **Response body**
@@ -42,7 +42,7 @@
     lastName: string,
     description: string,
     avatar: string,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -60,15 +60,15 @@
 **Request options**
 ```ts
 {
-  params:{
+  params: {
     teacherId: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
 {
-  roles: string[],
+  roles: ( 'LECTURER' | 'LABORANT' | 'PRACTICIAN' )[],
 }
 ```
 **Expected exceptions**
