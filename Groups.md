@@ -25,7 +25,7 @@ Bearer <JWT AccessToken>
 {
   body: {
     code: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -57,7 +57,7 @@ Bearer <JWT AccessToken>
     search?: string,
     sort?: string,
     order?: 'asc' | 'desc',
-  }
+  },
 }
 ```
 **Response body**
@@ -66,7 +66,7 @@ Bearer <JWT AccessToken>
   groups: {
     id: string,
     code: string,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -86,7 +86,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -115,7 +115,7 @@ Bearer <JWT AccessToken>
   },
   body: {
     code: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -146,7 +146,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -170,7 +170,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -190,7 +190,7 @@ Bearer <JWT AccessToken>
     email: string,
     avatar: string,
     role: 'STUDENT' | 'MODERATOR' | 'CAPTAIN',
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -211,7 +211,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -243,7 +243,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -287,7 +287,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -302,7 +302,7 @@ Bearer <JWT AccessToken>
     year: number, 
     semester: number, 
     isSelective: boolean,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -311,6 +311,7 @@ Bearer <JWT AccessToken>
 
 400 InvalidGroupIdException: 'Group with such id is not found'
 ```
+
 ***
 ### `POST /v2/groups/:groupId/addEmails`
 Authorisation
@@ -324,7 +325,7 @@ Bearer <JWT AccessToken>
     groupId: string,
   },
   body: {
-    emails: string[]
+    emails: string[],
   },
 }
 ```
@@ -334,7 +335,7 @@ Bearer <JWT AccessToken>
   users: {
     id: srting,
     email: string,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -435,7 +436,7 @@ Bearer <JWT AccessToken>
   params: {
     groupId: string,
     userId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -460,7 +461,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     groupId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -478,7 +479,7 @@ Bearer <JWT AccessToken>
     avatar: string,  
     group: {
       id: string, 
-      code: string
+      code: string,
     },
   }[],
 }
