@@ -127,6 +127,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Name is too long (max: 150)'
 400 InvalidBodyException: 'Name can not be empty'
 400 InvalidBodyException: 'Name is incorrect (a-zA-Z0-9A-Я(укр.)\-\' )(/+.,")'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -161,6 +163,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Name is incorrect (a-zA-Z0-9A-Я(укр.)\\-\' )(/+.,")'
 
 400 InvalidEntityIdException: 'subject with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -184,4 +188,6 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'subject with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
