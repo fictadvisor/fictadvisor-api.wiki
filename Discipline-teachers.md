@@ -14,11 +14,6 @@ Bearer <JWT AccessToken>
 {  
   params: {
     disciplineTeacherId: string,
-  },
-  request: {
-    user: {
-      id: string,
-    }
   }
 }
 ```
