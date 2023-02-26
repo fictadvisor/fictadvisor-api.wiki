@@ -33,7 +33,7 @@
   isRequired: boolean,
   criteria: string,
   type: 'TEXT' | 'SCALE' | 'TOGGLE',
-  display: AMOUNT' | 'PERCENT' | 'TEXT',
+  display: 'AMOUNT' | 'PERCENT' | 'TEXT',
 }
 ```
 
