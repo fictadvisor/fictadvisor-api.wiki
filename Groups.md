@@ -183,13 +183,13 @@ Bearer <JWT AccessToken>
     group: {
       id: string, 
       code: string
+      role: "STUDENT" | "CAPTAIN" | "MODERATOR",
     },
     firstName: string,
     middleName: string,
     lastName: string,
     email: string,
     avatar: string,
-    role: 'STUDENT' | 'MODERATOR' | 'CAPTAIN',
   }[],
 }
 ```
@@ -380,6 +380,7 @@ Bearer <JWT AccessToken>
   group: {
     id: string, 
     code: string,
+    role: "STUDENT" | "CAPTAIN" | "MODERATOR",
   },
 }
 ```
