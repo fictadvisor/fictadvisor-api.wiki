@@ -21,7 +21,7 @@
     search?: string,
     sort?: string,
     order?: 'asc' | 'desc',
-  }
+  },
 }
 ```
 **Response body**
@@ -31,7 +31,7 @@
     id: string,
     name: string,
     amount: number,
-  }[]
+  }[],
 }
 
 ```
@@ -53,7 +53,7 @@
 {
   params: {
     subjectId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -72,14 +72,13 @@
 ### `GET /v2/subjects/:subjectId/teachers`
 **Authorization**
 ```ts
-
 ```
 **Request options**
 ```ts
 {
   params: {
     subjectId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -93,7 +92,7 @@
     lastName: string,
     avatar: string,
     roles: string[]
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -112,7 +111,7 @@ Bearer <JWT AccessToken>
 {
   body: {
     name: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -146,15 +145,15 @@ Bearer <JWT AccessToken>
   },
   body: {
     name: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-  {
-    id: string,
-    name: string,
-  }
+{
+  id: string,
+  name: string,
+}
 ```
 **Expected exceptions**
 ```ts
@@ -179,12 +178,11 @@ Bearer <JWT AccessToken>
 {
   params: {
     subjectId: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
