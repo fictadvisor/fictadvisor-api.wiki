@@ -1,10 +1,10 @@
 # Navigation
-- [Верифікувати статус студента](#patch-v2usersuserIdverifyStudent)
-- [Верифікувати статус супергероя](#patch-v2usersuserIdverifySuperhero)
-- [Запит на оновлення групи](#patch-v2usersuserIdrequestNewGroup)
-- [Додати супергероя](#post-v2usersuserIdsuperhero)
-- [Надати користувачу роль](#post-v2usersuserIdroles)
-- [Забрати у користувача роль](#delete-v2usersuserIdrolesroleId)
+- [Верифікувати статус студента](#patch-v2usersuseridverifyStudent)
+- [Верифікувати статус супергероя](#patch-v2usersuseridverifySuperhero)
+- [Запит на оновлення групи](#patch-v2usersuseridrequestNewGroup)
+- [Додати супергероя](#post-v2usersuseridsuperhero)
+- [Надати користувачу роль](#post-v2usersuseridroles)
+- [Забрати у користувача роль](#delete-v2usersuseridrolesroleId)
 - [Видалити юзера](#delete-v2usersuserid)
 - [Поновити юзера](#patch-v2usersuserid)
 - [Отримати усі контакти юзера](#get-v2usersuseridcontacts)
@@ -14,6 +14,7 @@
 - [Видалити студента](#delete-v2usersuseridstudent)
 - [Поновити студента](#patch-v2usersuseridstudent)
 - [Отримати юзера для телеграму](#get-v2usersuseridtelegram)
+- [Приєднання телеграму до зареєстрованого акаунту](#post-v2usersuseridtelegram)
 - [Отримати юезра для нього ж самого](#get-v2usersuserid)
 # Endpoints
 
@@ -530,6 +531,44 @@ Bearer <Bot Token>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'user with such id is not found'
+```
+
+***
+### `POST /v2/users/:userId/telegram`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    userId: string,
+  },
+  body: {
+    auth_date: number,
+    first_name: string,
+    hash: string,
+    id: number,
+    last_name: string,
+    photo_url: string,
+    username: string,
+  },
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'first_name can not be empty'
+400 InvalidBodyException: 'hash can not be empty'
+400 InvalidBodyException: 'photo_url can not be empty'
+400 InvalidBodyException: 'username can not be empty'
 ```
 
 ***
