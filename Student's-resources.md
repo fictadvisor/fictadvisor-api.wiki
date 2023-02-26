@@ -19,7 +19,7 @@
     search?: string,
     sort?: string,
     order?: 'asc' | 'desc',
-  }
+  },
 }
 ```
 **Response body**
@@ -30,7 +30,7 @@
     link: string, 
     name: string, 
     icon: string,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -50,7 +50,7 @@
 {  
   params: {
     resourceId: string
-  }
+  },
 }
 ```
 **Response body**
@@ -80,7 +80,7 @@ Bearer <JWT AccessToken>
     name: string, 
     link: string, 
     icon: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -121,7 +121,7 @@ Bearer <JWT AccessToken>
     name: string, 
     link?: string, 
     icon?: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -154,7 +154,7 @@ Bearer <JWT AccessToken>
 {  
   params: {
     resourceId: string,
-  }
+  },
 }
 ```
 **Response body**
