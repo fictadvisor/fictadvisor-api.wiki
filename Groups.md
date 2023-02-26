@@ -1,9 +1,9 @@
 # Navigation
 * [Створити групу](#post-v2groups)
+* [Отримати відсортовані групи](#get-v2groups)
+* [Отримати групу](#get-v2groupsgroupid)
 * [Оновити групу](#patch-v2groupsgroupid)
 * [Видалити групу](#delete-v2groupsgroupid)
-* [Отримати групу](#get-v2groupsgroupid)
-* [Отримати відсортовані групи](#get-v2groups)
 * [Отримати студентів групи](#get-v2groupsgroupidstudents)
 * [Отримати старосту групи](#get-v2groupsgroupidcaptain)
 * [Отримати дисципліни групи](#get-v2groupsgroupiddisciplines)
@@ -13,143 +13,43 @@
 * [Підтвердити належність студента до групи](#patch-v2groupsgroupidverifyuserId)
 * [Надати чи забрати роль модератора групи](#patch-v2groupsgroupidswitchuserId)
 * [Видалити студента з групи](#delete-v2groupsgroupidremoveuserId)
+
 # Endpoints
 ### `POST /v2/groups`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   body: {
     code: string,
   }
 }
 ```
-
-Response body
-
-```typescript
-```
-
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidBodyException: Proper name is expected
-```
-
-***
-
-### `PATCH /v2/groups/:groupId`
-
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
-```
-
-Request options
-
-``` typescript
+**Response body**
+```ts
 {
-  params: {
-    groupId: string,
-  },
-  body: {
-    code: string,
-  }
-}
-```
-
-Response body
-
-```typescript
-```
-
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidBodyException: Proper name is expected
-400 InvalidParamsException: groupId
-```
-***
-### `DELETE /v2/groups/:groupId`
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
-```
-
-Request options
-
-```typescript
-{
-  params: {
-    groupId: string,
-  }
-}
-```
-
-Response body
-
-```typescript
-```
-
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
-```
-***
-### `GET /v2/groups/:groupId` 
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
-```
-
-Request options
-
-```typescript
-{
-  params: {
-    groupId: string,
-  }
-}
-```
-
-Response body
-
-```typescript
-{
-  id: string,
+  id: string, 
   code: string,
 }
 ```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You need permission for this'
 
-Expected expections
-
-```typescript
-400 InvalidParamsException: groupId
+400 InvalidBodyException: 'Proper name is expected' 
+400 InvalidBodyException: 'Code can not be empty'
 ```
+
 ***
 ### `GET /v2/groups`
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
+**Authorization**
+```ts
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {  
   query: {
     page?: number,
@@ -160,10 +60,8 @@ Request options
   }
 }
 ```
-
-Response body
-
-```typescript
+**Response body**
+```ts
 {
   groups: {
     id: string,
@@ -171,222 +69,258 @@ Response body
   }[]
 }
 ```
-
-Expected expections
-
-```typescript
-400 InvalidQueryException: page must be a number
-400 InvalidQueryException: pageSize must be a number
-400 InvalidQueryException: wrong order value
+**Expected exceptions**
+```ts
+400 InvalidQueryException: 'page must be a number'
+400 InvalidQueryException: 'pageSize must be a number'
+400 InvalidQueryException: 'wrong value for order'
 ```
+
+***
+### `GET /v2/groups/:groupId` 
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  id: string,
+  code: string,
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidGroupIdException: 'Group with such id is not found'
+```
+
+***
+### `PATCH /v2/groups/:groupId`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+``` ts
+{
+  params: {
+    groupId: string,
+  },
+  body: {
+    code: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  id: string,
+  code: string,
+}
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
+
+400 InvalidBodyException: 'Proper name is expected' 
+400 InvalidBodyException: 'Code can not be empty'
+
+400 InvalidGroupIdException: 'Group with such id is not found'
+```
+
+***
+### `DELETE /v2/groups/:groupId`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
+
+400 InvalidGroupIdException: 'Group with such id is not found'
+```
+
 ***
 ### `GET /v2/groups/:groupId/students`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
   }
 }
 ```
-
-Response body
-
-```typescript
+**Response body**
+```ts
 {
   students: {
+    id: string, 
+    telegramId: number, 
+    username: string,
+    group: {
+      id: string, 
+      code: string
+    },
     firstName: string,
     middleName: string,
     lastName: string,
     email: string,
     avatar: string,
-    role: string,
-    id: string,
+    role: 'STUDENT' | 'ADMIN' | 'USER' | 'MODERATOR' | 'CAPTAIN',
   }[]
 }
 ```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
+400 InvalidGroupIdException: 'Group with such id is not found'
 ```
+
 ***
 ### `GET /v2/groups/:groupId/captain`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
   }
 }
 ```
-
-Response body
-
-```typescript
+**Response body**
+```ts
 {
-  captain: {
-    firstName: string,
-    middleName: string,
-    lastName: string,
-    email: string,
-    username: string,
-    avatar: string,
-    id: string,
-  }
+  id: string, 
+  state: 'APPROVED' | 'PENDING' | 'DECLINED', 
+  username: string, 
+  email: string, 
+  telegramId: number, 
+  avatar: string,
 }
 ```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
-```
-***
-### `GET /v2/groups/:groupId/disciplines`
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
+400 InvalidGroupIdException: 'Group with such id is not found'
 ```
 
-Request options
-
-```typescript
-{
-  params: {
-    groupId: string,
-  }
-}
-```
-
-Response body
-
-```typescript
-{
-  disciplines: {
-    id: string,
-    subjectName: string,
-  }[]
-}
-```
-
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
-```
 ***
 ### `GET /v2/groups/:groupId/disciplinesTeachers`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
   }
 }
 ```
-
-Response body
-
-```typescript
+**Response body**
+```ts
 {
-  disciplines: {
+  id: string, 
+  subject: {
     id: string,
-    subjectName: string,
-    teachers: {
-      id: string,
-      firstName: string,
-      middleName: string,
-      lastName: string,
-      description: string,
-      avatar: string,
-    }[]
-  }[]
-}
-```
-
-Expected expections
-
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
-```
-***
-### `GET /v2/groups/:groupId/unverifiedStudents`
-Authorization
-
-```typescript
-Bearer <JWT AccessToken>
-```
-
-Request options
-
-```typescript
-{
-  params: {
-    groupId: string,
-  }
-}
-```
-
-Response body
-
-```typescript
-{
-  students: {
+    name: string,
+  },
+  year: number, 
+  semester: number, 
+  isSelective: boolean, 
+  teachers: {
+    id: string,
+    disciplineTeacherId: string,
+    roles: {
+       'LECTURER' | 'LABORANT' | 'PRACTICIAN',
+    }[],
     firstName: string,
     middleName: string,
     lastName: string,
-    email: string,
+    description: string,
     avatar: string,
-    id: string,
-  }[] 
-}
+  }[],
+}[]
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
+
+400 InvalidGroupIdException: 'Group with such id is not found'
 ```
 
-Expected expections
+***
+### `GET /v2/groups/:groupId/disciplines`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+  disciplines: {
+    id: string, 
+    subject: {
+      id: string,
+      name: string,
+    }, 
+    year: number, 
+    semester: number, 
+    isSelective: boolean,
+  }[]
+}
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-```typescript
-403 NoPermissionException: You need permission for this
-400 InvalidParamsException: groupId
+400 InvalidGroupIdException: 'Group with such id is not found'
 ```
 ***
 ### `POST /v2/groups/:groupId/addEmails`
 Authorisation
-
-```typescript
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
@@ -396,10 +330,8 @@ Request options
   },
 }
 ```
-
-Response body
-
-```typescript
+**Response body**
+```ts
 {
   users: {
     id: srting,
@@ -407,113 +339,155 @@ Response body
   }[]
 }
 ```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Expected expections
+400 InvalidGroupIdException: 'Group with such id is not found'
 
-```typescript
-403 NoPermissonException
-400 InvalidParamsException: groupId
+400 InvalidBodyException: 'Email can not be empty' 
+400 InvalidBodyException: 'One of emails is not an email'
 ```
+
 ***
 ### `PATCH /v2/groups/:groupId/verify/:userId`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
     userId: string,
   },
   body: {
-    state: State
+    state: 'APPROVED' | 'PENDING' | 'DECLINED',
   },
 }
 ```
+**Response body**
+```ts
+{
+  id: string, 
+  telegramId: number,
+  username: string, 
+  email: string, 
+  firstName: string, 
+  lastName: string, 
+  middleName: string, 
+  avatar: string,
+  group: {
+    id: string, 
+    code: string,
+  },
+}
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Response body
+400 InvalidGroupIdException: 'Group with such id is not found'
+400 InvalidEntityIdException: 'user with such id is not found'
 
-```typescript
-
+400 InvalidBodyException: 'State is not an enum'
 ```
 
-Expected expections
-
-```typescript
-403 NoPermissonException
-400 InvalidParamsException: groupId
-400 InvalidEntityIdException: userId
-```
 ***
 ### `PATCH /v2/groups/:groupId/switch/:userId`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
     userId: string,
   },
   body: {
-    roleName: RoleName
+    roleName: 'USER' | 'STUDENT' | 'MODERATOR' | 'CAPTAIN' | 'ADMIN',
   },
 }
 ```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Response body
+400 InvalidGroupIdException: 'Group with such id is not found'
+400 InvalidEntityIdException: 'user with such id is not found'
 
-```typescript
-
+400 InvalidBodyException: 'Role name can not be empty'
 ```
 
-Expected expections
-
-```typescript
-403 NoPermissonException
-400 InvalidParamsException: groupId
-400 InvalidEntityIdException: userId
-```
 ***
 ### `DELETE /v2/groups/:groupId/remove/:userId`
-Authorization
-
-```typescript
+**Authorization**
+```ts
 Bearer <JWT AccessToken>
 ```
-
-Request options
-
-```typescript
+**Request options**
+```ts
 {
   params: {
     groupId: string,
     userId: string,
-  },
+  }
 }
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
+400 InvalidGroupIdException: 'Group with such id is not found'
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
-Response body
-
-```typescript
-
+***
+### `GET /v2/groups/:groupId/unverifiedStudents`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
 ```
+**Request options**
+```ts
+{
+  params: {
+    groupId: string,
+  }
+}
+```
+**Response body**
+```ts
+{
+ 
+  students: {
+    id: string, 
+    telegramId: number,
+    username: string, 
+    email: string, 
+    firstName: string,
+    middleName: string,
+    lastName: string,  
+    avatar: string,  
+    group: {
+      id: string, 
+      code: string
+    },
+  }[],
+}
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException: 'You do not have permission to perform this action'
 
-Expected expections
-
-```typescript
-403 NoPermissonException
-400 InvalidParamsException: groupId
-400 InvalidEntityIdException: userId
+400 InvalidGroupIdException: 'Group with such id is not found'
 ```
