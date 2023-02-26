@@ -42,6 +42,7 @@
 400 InvalidQueryException: 'wrong value for order'
 ```
 
+***
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
 ```ts
