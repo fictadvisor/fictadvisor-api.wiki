@@ -6,13 +6,13 @@
 * [Видалити групу](#delete-v2groupsgroupid)
 * [Отримати студентів групи](#get-v2groupsgroupidstudents)
 * [Отримати старосту групи](#get-v2groupsgroupidcaptain)
-* [Отримати дисципліни групи](#get-v2groupsgroupiddisciplines)
 * [Отримати дисципліни з вчителями групи](#get-v2groupsgroupiddisciplinesteachers)
-* [Отримати неперевірених студентів старостою](#get-v2groupsgroupidunverifiedstudents)
+* [Отримати дисципліни групи](#get-v2groupsgroupiddisciplines)
 * [Додати пошти нових користувачів до групи](#post-v2groupsgroupidaddemails)
 * [Підтвердити належність студента до групи](#patch-v2groupsgroupidverifyuserId)
 * [Надати чи забрати роль модератора групи](#patch-v2groupsgroupidswitchuserId)
 * [Видалити студента з групи](#delete-v2groupsgroupidremoveuserId)
+* [Отримати неперевірених студентів старостою](#get-v2groupsgroupidunverifiedstudents)
 
 # Endpoints
 ### `POST /v2/groups`
