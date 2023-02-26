@@ -66,11 +66,6 @@ Bearer <JWT AccessToken>
   params: {
     disciplineTeacherId: string,
   },
-  request: {
-    user: {
-      id: string,
-    }
-  },
   body: {
     answers: {
       questionId: string,
@@ -107,11 +102,6 @@ Bearer <Bot Token>
 {  
   params: {
     disciplineTeacherId: string,
-  },
-  request: {
-    user: {
-      id: string,
-    }
   },
   body: {
     answers: {
