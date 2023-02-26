@@ -86,7 +86,7 @@
 {
   params: {
     teacherId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -118,7 +118,7 @@
     subjectId?: string,
     year?: number,
     semester?: number,
-  }
+  },
 }
 ```
 **Response body**
@@ -145,7 +145,7 @@
 {
   params: {
     teacherId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -157,12 +157,12 @@
   lastName: string,
   description: string,
   avatar: string,
-  roles: string[],
+  roles: ( 'LECTURER' | 'LABORANT' | 'PRACTICIAN' )[],
   contacts: {
     link: string, 
     id: string, 
     name: string, 
-    displayName: string
+    displayName: string,
   }[],
 }
 ```
@@ -239,7 +239,7 @@ Bearer <JWT AccessToken>
     lastName?: string,
     description?: string,
     avatar?: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -285,12 +285,11 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
@@ -309,7 +308,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -320,7 +319,7 @@ Bearer <JWT AccessToken>
     link: string, 
     name: string, 
     displayName: string,
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -341,7 +340,7 @@ Bearer <JWT AccessToken>
   params: {
     teacherId: string,
     name: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -369,13 +368,12 @@ Bearer <JWT AccessToken>
 {
   params: {
     teacherId: string,
-  }
-
+  },
   body: {
     name: string,
     displayName: string,
     link: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -422,12 +420,11 @@ Bearer <JWT AccessToken>
   body: {
     displayName?: string,
     link?: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
@@ -455,12 +452,11 @@ Bearer <JWT AccessToken>
   params: {
     teacherId: string,
     name: string,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
