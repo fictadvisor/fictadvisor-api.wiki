@@ -217,6 +217,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Last name is incorrect (A-Я(укр.)\\-\' )'
 
 400 InvalidBodyException: 'description is too long (max: 400)'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -268,6 +270,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Last name is incorrect (A-Я(укр.)\\-\' )'
 
 400 InvalidBodyException: 'description is too long (max: 400)'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -291,6 +295,8 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -320,6 +326,8 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -394,6 +402,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Link is too long (max: 200)'
 400 InvalidBodyException: 'Link can not be empty'
 400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -429,6 +439,8 @@ Bearer <JWT AccessToken>
 
 400 InvalidBodyException: 'Link is too long (max: 200)'
 400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -453,5 +465,8 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
+
 400 InvalidContactNameException: `сontact with such name is not found`
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
