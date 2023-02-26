@@ -101,6 +101,8 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Link can not be empty'
 
 400 InvalidBodyException:'Icon can not be empty'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -137,6 +139,8 @@ Bearer <JWT AccessToken>
 
 400 InvalidBodyException: 'Name is too short (min: 3)'
 400 InvalidBodyException: 'Name is too long (max: 50)'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -159,4 +163,6 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'resource with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
