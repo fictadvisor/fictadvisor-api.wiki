@@ -235,6 +235,7 @@ Bearer <JWT AccessToken>
   group: {
     id: string, 
     code: string,
+    role: "STUDENT" | "CAPTAIN" | "MODERATOR",
   },
 }
 ```
