@@ -91,6 +91,12 @@ Bearer <JWT AccessToken>
 400 InvalidBodyException: 'Value can not be empty'
 
 400 InvalidEntityIdException: 'disciplineTeacher with such id is not found'
+
+400 ExcessiveAnswerException: 'There are excessive answers in the request'
+400 NotEnoughAnswersException 'There are not enough answers'
+400 AlreadyAnsweredException 'This question is already answered'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
