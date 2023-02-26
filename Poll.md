@@ -12,14 +12,13 @@
 ### `GET /v2/poll/questions/:questionId`
 **Authorization**
 ```ts
-
 ```
 **Request options**
 ```ts
 {
   params: {
     questionId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -53,7 +52,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     userId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -70,7 +69,7 @@ Bearer <JWT AccessToken>
       id: string,
       name: string,
     },
-  }[]
+  }[],
 }
 ```
 
@@ -94,9 +93,9 @@ Bearer <JWT AccessToken>
     roles: {
       role: 'LECTURER' | 'LABORANT' | 'PRACTICIAN',
       isShown: boolean,
-      isRequired: boolean
-    }[]
-  }
+      isRequired: boolean,
+    }[],
+  },
 }
 ```
 **Response body**
@@ -142,7 +141,7 @@ Bearer <JWT AccessToken>
 {
   params: {
     questionId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -167,14 +166,14 @@ Bearer <JWT AccessToken>
 {
   params: {
     questionId: string,
-  }
+  },
   body:{
     text?: string,
     name?: string,
     criteria?: string,
     type?: 'TEXT' | 'SCALE' | 'TOGGLE',
     display?: 'AMOUNT' | 'PERCENT' |' TEXT',
-  }
+  },
 }
 ```
 **Response body**
@@ -208,12 +207,12 @@ Bearer <JWT AccessToken>
 {
   params: {
     questionId: string,
-  }
+  },
   body:{
     role: 'LECTURER' | 'LABORANT' | 'PRACTICIAN',  
     isShown: boolean,
     isRequired: boolean,
-  }
+  },
 }
 ```
 **Response body**
@@ -252,12 +251,11 @@ Bearer <JWT AccessToken>
   params: {
     questionId: string,
     role: TeacherRole,
-  }
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
