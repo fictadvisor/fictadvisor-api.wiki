@@ -55,6 +55,8 @@ Bearer <JWT AccessToken>
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'disciplineTeacher with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
 
 ***
@@ -141,4 +143,6 @@ Bearer <Bot Token>
 400 InvalidBodyException: 'User id can not be empty'
 
 400 InvalidEntityIdException: 'disciplineTeacher with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
 ```
