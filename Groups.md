@@ -189,7 +189,7 @@ Bearer <JWT AccessToken>
     lastName: string,
     email: string,
     avatar: string,
-    role: 'STUDENT' | 'ADMIN' | 'USER' | 'MODERATOR' | 'CAPTAIN',
+    role: 'STUDENT' | 'MODERATOR' | 'CAPTAIN',
   }[]
 }
 ```
@@ -408,7 +408,7 @@ Bearer <JWT AccessToken>
     userId: string,
   },
   body: {
-    roleName: 'USER' | 'STUDENT' | 'MODERATOR' | 'CAPTAIN' | 'ADMIN',
+    roleName: 'STUDENT' | 'MODERATOR',
   },
 }
 ```
