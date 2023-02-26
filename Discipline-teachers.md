@@ -14,7 +14,7 @@ Bearer <JWT AccessToken>
 {  
   params: {
     disciplineTeacherId: string,
-  }
+  },
 }
 ```
 **Response body**
@@ -44,7 +44,7 @@ Bearer <JWT AccessToken>
       description: string,
       display: 'AMOUNT' | 'PERCENT' | 'TEXT',
     }[],
-  }[]
+  }[],
 }
 ```
 **Expected exceptions**
@@ -71,7 +71,7 @@ Bearer <JWT AccessToken>
       questionId: string,
       value: string,
     }[],
-  }
+  },
 }
 ```
 **Response body**
@@ -109,7 +109,7 @@ Bearer <Bot Token>
       value: string,
       userId: string,
     },
-  }
+  },
 }
 ```
 **Response body**
