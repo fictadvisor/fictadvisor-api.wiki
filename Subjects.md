@@ -91,7 +91,7 @@
     middleName: string,
     lastName: string,
     avatar: string,
-    roles: string[]
+    roles: ( 'LECTURER' | 'LABORANT' | 'PRACTICIAN' )[]
   }[],
 }
 ```
