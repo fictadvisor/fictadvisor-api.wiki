@@ -2,6 +2,9 @@
 - [Верифікувати статус студента](#patch-v2usersuserIdverifyStudent)
 - [Верифікувати статус супергероя](#patch-v2usersuserIdverifySuperhero)
 - [Запит на оновлення групи](#patch-v2usersuserIdrequestNewGroup)
+- [Додати супергероя](#post-v2usersuserIdsuperhero)
+- [Надати користувачу роль](#post-v2usersuserIdroles)
+- [Забрати у користувача роль](#delete-v2usersuserIdrolesroleId)
 - [Видалити юзера](#delete-v2usersuserid)
 - [Поновити юзера](#patch-v2usersuserid)
 - [Отримати усі контакти юзера](#get-v2usersuseridcontacts)
@@ -18,46 +21,78 @@
 ### `Patch /v2/users/:userId/verifyStudent`
 **Authorization**
 ```ts
-
+Bearer <Bot Token>
 ```
 **Request options**
 ```ts
-
 {
   params: {
-    state: State;
-  }
+    userId: string,
+  },
+  body: {
+    state: 'APPROVED' | 'PENDING' | 'DECLINED', 
+    isCaptain: boolean,
+  },
 }
 ```
 **Response body**
 ```ts
-
+{
+  firstName: string,
+  middleName: string,
+  lastName: string,
+  user: {
+    id: string,
+    username: string,
+    email: string,
+    telegramId: number,
+    avatar: string,
+    state: 'APPROVED' | 'PENDING' | 'DECLINED',
+  },
+  group: string,
+  roles: {
+    role: 'CAPTAIN' | 'MODERATOR' | 'STUDENT',
+  },
+  state: 'APPROVED' | 'PENDING' | 'DECLINED',
+}
 ```
 **Expected exceptions**
 ```ts
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'State is not an enum'
+400 InvalidBodyException: 'isCaptain must be a boolean'
 ```
 
 ***
 ### `Patch /v2/users/:userId/verifySuperhero`
 **Authorization**
 ```ts
-
+Bearer <Bot Token>
 ```
 **Request options**
 ```ts
-
 {
   params: {
-    state: State;
-  }
+    userId: string,
+  },
+  body: {
+    state: 'APPROVED' | 'PENDING' | 'DECLINED',
+  },
 }
 ```
 **Response body**
 ```ts
-
+{
+  userId: string, 
+  dorm: boolean
+}
 ```
 **Expected exceptions**
 ```ts
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'State is not an enum'
 ```
 
 ***
@@ -74,19 +109,99 @@ Bearer <JWT AccessToken>
   },
   body: {
     groupId: string,
-    isCaptain: bool,
-  }
+    isCaptain: boolean,
+  },
 }
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
-400 InvalidParamException: userID
-400 InvalidBodyException: 'groupId can not be empty'
-400 InvalidBodyException: 'isCaptain can not be empty'
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'Group id can not be empty'
+400 InvalidBodyException: 'IsCaptain is not a number'
+400 InvalidBodyException: 'IsCaptain can not be empty'
+```
+
+***
+### `POST /v2/users/:userId/superhero`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    userId: string,
+  },
+  body: {
+    dorm: boolean,
+  },
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'Dorm is not a number'
+```
+
+***
+### `Post /v2/users/:userId/roles`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    userId: string,
+  },
+  body: {
+    roleId: string,
+  },
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'Role id can not be empty'
+```
+
+***
+### `DELETE /v2/users/:userId/roles/:roleId`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    userId: string,
+    roleId: string,
+  },
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
 ***
@@ -105,11 +220,12 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
 ***
@@ -134,18 +250,19 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
-400 InvalidBodyException: username is too short (min: 4)
-400 InvalidBodyException: username is too long (max: 30)
-400 InvalidBodyException: username can not be empty
-400 InvalidBodyException: username contains wrong symbols (only a-z A-Z 0-9)
-400 InvalidBodyException: invalid state argument passed
-400 InvalidBodyException: avatar link is too long (max: 400)
-400 InvalidBodyException: given email ist not email
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'Username is too short (min: 2)'
+400 InvalidBodyException: 'Username is too long (max: 40)'
+400 InvalidBodyException: 'Username is not correct (a-zA-Z0-9_)'
+400 InvalidBodyException: 'State is not an enum'
+400 InvalidBodyException: 'Avatar link is too long (max: 400)'
+400 InvalidBodyException: 'Email is not an email'
 ```
 
 ***
@@ -165,16 +282,19 @@ Bearer <JWT AccessToken>
 **Response body**
 ```ts
 {
-  id: string,     
-  name: string,
-  value: string,
-  entityType: entityType, 
-  entityId: string,
+  contacts: {
+    id: string,
+    link: string,  
+    name: string, 
+    displayName: string
+  }[],
 } 
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
 ***
@@ -190,8 +310,8 @@ Bearer <JWT AccessToken>
     userId: string,
   },
   body: {
-    name: string;
-    value: string;
+    name: string,
+    value: string,
   },
 }
 ```
@@ -201,19 +321,23 @@ Bearer <JWT AccessToken>
   id: string,     
   name: string,
   value: string,
-  entityType: entityType, 
-  entityId: string,
 } 
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
-400 InvalidBodyException: name is too long (max: 20)
-400 InvalidBodyException: name can not be empty
-400 InvalidBodyException: name contains wrong symbols (a-z A-Z only)
-400 InvalidBodyException: value is too long (max: 100)
-400 InvalidBodyException: value can not be empty
-400 InvalidBodyException: value contains wrong symbols (ACSII only)
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'Name is too long (max: 100)'
+400 InvalidBodyException: 'Name can not be empty'
+400 InvalidBodyException: 'Name is not correct (a-zA-Z0-9A-Я(укр.)\\-\' )'
+400 InvalidBodyException: 'Display name is too long (max: 100)'
+400 InvalidBodyException: 'Display name can not be empty'
+400 InvalidBodyException: 'Display name contains wrong symbols (ASCII only)'
+400 InvalidBodyException: 'Link is too long (max: 200)'
+400 InvalidBodyException: 'Link can not be empty'
+400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
 ```
 
 ***
@@ -237,16 +361,25 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
- 
+{
+  id: string, 
+  link: string, 
+  name: string, 
+  displayName: string,
+}
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
-400 InvalidContactNameException
-400 InvalidBodyException: name is too long (max: 20)
-400 InvalidBodyException: name contains wrong symbols (a-z A-Z only)
-400 InvalidBodyException: value is too long (max: 100)
-400 InvalidBodyException: value contains wrong symbols (ACSII only)
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidContactNameException: 'Contact with such name is not found'
+
+400 InvalidBodyException: 'Display name is too long (max: 100)'
+400 InvalidBodyException: 'Display name contains wrong symbols (ASCII only)'
+400 InvalidBodyException: 'Link is too long (max: 200)'
+400 InvalidBodyException: 'Link contains wrong symbols (ASCII only)'
 ```
 
 ***
@@ -266,12 +399,14 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
-400 InvalidContactNameException
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidContactNameException: 'Contact with such name is not found'
 ```
 
 ***
@@ -290,11 +425,12 @@ Bearer <JWT AccessToken>
 ```
 **Response body**
 ```ts
-
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
 ***
@@ -310,38 +446,61 @@ Bearer <JWT AccessToken>
     userId: string,
   },
   body: {
-    firstName?: string;
-    lastName?: string;
-    middleName?: string;
-    groupId?: string;
-    state?: State;
+    firstName?: string,
+    lastName?: string,
+    middleName?: string,
+    groupId?: string,
+    state?: 'APPROVED' | 'PENDING' | 'DECLINED',
   },
 }
 ```
 **Response body**
 ```ts
- 
+{
+  firstName: string,
+  middleName: string,
+  lastName: string,
+  user: {
+    id: string,
+    username: string,
+    email: string,
+    telegramId: number,
+    avatar: string,
+    state: 'APPROVED' | 'PENDING' | 'DECLINED',
+  },
+  group: string,
+  roles: {
+    role: 'CAPTAIN' | 'MODERATOR' | 'STUDENT',
+  },
+  state: 'APPROVED' | 'PENDING' | 'DECLINED',
+}
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
-400 InvalidBodyException: First name is not correct
-400 InvalidBodyException: First name is too short
-400 InvalidBodyException: First name is too long
-400 InvalidBodyException: Last name is not correct
-400 InvalidBodyException: Last name is too short
-400 InvalidBodyException: Last name is too long
-400 InvalidBodyException: Middle name is not correct
-400 InvalidBodyException: Middle name is too short
-400 InvalidBodyException: Middle name is too long
-400 InvalidBodyException: invalid state argument passed
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
+
+400 InvalidBodyException: 'First name is not correct (A-Я(укр.)\\-\' )'
+400 InvalidBodyException: 'First name is too short (min 2)'
+400 InvalidBodyException: 'First name is too long (max 40)'
+
+400 InvalidBodyException: 'Last name is not correct (A-Я(укр.)\\-\' )'
+400 InvalidBodyException: 'Last name is too short (min 2)'
+400 InvalidBodyException: 'Last name is too long (max 40)'
+
+400 InvalidBodyException: 'Middle name is not correct (A-Я(укр.)\\-\' )'
+400 InvalidBodyException: 'Middle name is too short (min 2)'
+400 InvalidBodyException: 'Middle name is too long (max 40)'
+
+400 InvalidBodyException: 'State is not an enum'
 ```
 
 ***
 ### `GET /v2/users/:userId/telegram`
 **Authorization**
 ```ts
-Bearer <Telegram Guard>
+Bearer <Bot Token>
 ```
 **Request options**
 ```ts
@@ -354,37 +513,30 @@ Bearer <Telegram Guard>
 **Response body**
 ```ts
 {
-  id: string,          
-  email: string,         
-  username?: string,          
-  avatar?: string,            
-  password?: string,        
-  telegramId?: int,    
-  student: {
-    firstName?: string,           
-    middleName?: string,           
-    lastName?: string,          
-    groupId: string,             
-    group: Group,               
-    selectiveDisciplines: SelectiveDiscipline[]
-    roles: UserRole[]
-    state: State       
-    superhero?: superhero,         
-  questionAnswers: QuestionAnswers[]
-  lastPasswordChanged: DateTime        
-  state: State       
+  id: string, 
+  telegramId: number,         
+  username: string, 
+  email: string, 
+  firstName: string, 
+  lastName: string, 
+  middleName: string, 
+  avatar: string,  
+  group: {
+    id: string, 
+    code: string
+  },
 }
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
 
 ***
 ### `GET /v2/users/:userId`
 **Authorization**
 ```ts
-Bearer <Telegram Guard>
+Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -397,15 +549,23 @@ Bearer <Telegram Guard>
 **Response body**
 ```ts
 {     
-  username?: string,      
-  email: string,              
-  avatar?: string,            
-  firstName?: string,           
-  middleName?: string,           
-  lastName?: string,                   
+  id: string, 
+  telegramId: number,         
+  username: string, 
+  email: string, 
+  firstName: string, 
+  lastName: string, 
+  middleName: string, 
+  avatar: string,  
+  group: {
+    id: string, 
+    code: string
+  },                   
 }
 ```
 **Expected exceptions**
 ```ts
-400 InvalidEntityIdException: userID
+403 NoPermissionException 'You do not have permission to perform this action'
+
+400 InvalidEntityIdException: 'user with such id is not found'
 ```
