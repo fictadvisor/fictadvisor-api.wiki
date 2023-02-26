@@ -260,9 +260,7 @@ Bearer <JWT AccessToken>
   teachers: {
     id: string,
     disciplineTeacherId: string,
-    roles: {
-       'LECTURER' | 'LABORANT' | 'PRACTICIAN',
-    }[],
+    roles: ('LECTURER' | 'LABORANT' | 'PRACTICIAN')[],
     firstName: string,
     middleName: string,
     lastName: string,
