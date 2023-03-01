@@ -29,6 +29,7 @@
     search?: string,
     sort?: string,
     order?: 'asc' | 'desc',
+    group?:string,
   },
 }
 ```
