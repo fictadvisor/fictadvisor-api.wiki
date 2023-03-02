@@ -16,6 +16,8 @@
 - [Отримати юзера для телеграму](#get-v2usersuseridtelegram)
 - [Приєднання телеграму до зареєстрованого акаунту](#post-v2usersuseridtelegram)
 - [Отримати юезра для нього ж самого](#get-v2usersuserid)
+- [Під'єднати Telegram](#post-v2usersuseridtelegram-1)
+
 # Endpoints
 
 ***
