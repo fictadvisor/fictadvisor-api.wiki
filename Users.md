@@ -634,5 +634,5 @@ Bearer <JWT AccessToken>
 ```
 **Expected exceptions**
 ```ts
-400InvalidTelegramCredentialsException 'Your telegram hash is invalid'
+400 InvalidTelegramCredentialsException 'Your telegram hash is invalid'
 ```
