@@ -608,3 +608,31 @@ Bearer <JWT AccessToken>
 
 400 InvalidEntityIdException: 'user with such id is not found'
 ```
+
+***
+### `POST /v2/users/:userId/telegram`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  body: {
+    auth_date: number,
+    first_name: string,
+    hash: string,
+    id: number,
+    last_name?: string,
+    photo_url: number,
+    username: number,
+  },
+}
+```
+**Response body**
+```ts
+```
+**Expected exceptions**
+```ts
+400InvalidTelegramCredentialsException 'Your telegram hash is invalid'
+```
