@@ -244,7 +244,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `POST /v2/users/forgotPassword`
+### `POST /v2/auth/forgotPassword`
 **Authorization**
 ```ts
 ```
@@ -266,7 +266,7 @@ Bearer <JWT AccessToken>
 ```
 
 ***
-### `POST /v2/users/resetPassword/:token`
+### `POST /v2/auth/resetPassword/:token`
 **Authorization**
 ```ts
 ```
