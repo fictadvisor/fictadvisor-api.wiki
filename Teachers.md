@@ -2,6 +2,7 @@
 - [Отримати перелік всіх викладачів](#get-v2teachers)
 - [Отримати всі ролі викладача](#get-v2teachersteacherIdroles)
 - [Отримати всі пердмети викладача](#get-v2teachersteacherIdsubjects)
+- [Отримати викладача на предметі](#get-v2teachersteacherIdsubjectssubjectId)
 - [Отримати оцінки викладача](#get-v2teachersteacherIdmarks)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
@@ -134,6 +135,47 @@
 **Expected exceptions**
 ```ts
 400 InvalidEntityIdException: 'teacher with such id is not found'
+```
+
+***
+### `GET /v2/teachers/:teacherId/subjects/:subjectId`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    teacherId: string,
+    subjectId: string,
+  },
+}
+```
+**Response body**
+```ts
+{
+  id: string,
+  firstName: string,
+  middleName: string,
+  lastName: string,
+  avatar: string,
+  subject: {
+    id: string,
+    name: string,
+  },
+  roles: ('PRACTICIAN' | 'LABORANT' | 'LECTURER')[],
+  contacts: {
+    id: string,
+    name: string,
+    displayName: string,
+    link: string,
+  }[]
+}
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+400 InvalidEntityIdException: 'subject with such id is not found'
 ```
 
 ***
