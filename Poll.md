@@ -90,6 +90,13 @@ Bearer <JWT AccessToken>
 ```ts
 {
   body: {
+    category: string;
+    type: TEXT | SCALE | TOGGLE;
+    name: string;
+    text: string;
+    criteria?: string;
+    description?: string;
+    isRequired?: boolean;
     roles: {
       role: 'LECTURER' | 'LABORANT' | 'PRACTICIAN',
       isShown: boolean,
