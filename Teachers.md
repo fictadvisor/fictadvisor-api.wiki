@@ -124,12 +124,28 @@
 }
 ```
 **Response body**
+
+if `type` is 'RADAR' or 'CIRCLE'
 ```ts
 {
   name: string,
   amount: number,
-  type: 'PERCENT' | 'AMOUNT' | 'TEXT',
+  type: 'RADAR' | 'CIRCLE',
   mark: number,
+}[]
+```
+if `type` is 'AMOUNT'
+```ts
+{
+  name: string,
+  amount: number,
+  type: 'AMOUNT',
+  mark: {
+    1: number,
+    2: number,
+    ...
+    10: number,
+  },
 }[]
 ```
 **Expected exceptions**
