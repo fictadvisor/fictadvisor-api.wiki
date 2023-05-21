@@ -4,6 +4,7 @@
 - [Отримати всі пердмети викладача](#get-v2teachersteacherIdsubjects)
 - [Отримати викладача на предметі](#get-v2teachersteacherIdsubjectssubjectId)
 - [Отримати оцінки викладача](#get-v2teachersteacherIdmarks)
+- [Отримати коментарі про викладача](#get-v2teachersteacherIdcomments)
 - [Отримати викладача](#get-v2teachersteacherId)
 - [Створити викладача](#post-v2teachers)
 - [Оновити викладача](#patch-v2teachersteacherId)
@@ -147,6 +148,44 @@ if `type` is 'AMOUNT'
     10: number,
   },
 }[]
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+```
+
+***
+### `GET /v2/teachers/:teacherId/comments`
+**Authorization**
+```ts
+```
+**Request options**
+```ts
+{
+  params: {
+    teacherId: string,
+  },
+  query: {
+    subjectId?: string,
+    year?: number,
+    semester?: number,
+  },
+}
+```
+**Response body**
+```ts
+{
+  questions: {
+    name: string,
+    amount: number,
+    comments: {
+      discipline: string,
+      semester: number,
+      year: 2023,
+      comment: string,
+    }[],
+  }[],
+}
 ```
 **Expected exceptions**
 ```ts
