@@ -249,12 +249,14 @@ if `type` is 'AMOUNT'
 **Response body**
 ```ts
 {
-  id: string,
-  firstName: string,
-  middleName: string,
-  lastName: string,
-  description: string,
-  avatar: string,
+  teacher: {
+    id: string,
+    firstName: string,
+    middleName: string,
+    lastName: string,
+    description: string,
+    avatar: string,
+  },
   roles: ( 'LECTURER' | 'LABORANT' | 'PRACTICIAN' )[],
   contacts: {
     link: string, 
