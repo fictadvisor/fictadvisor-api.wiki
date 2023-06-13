@@ -272,6 +272,37 @@ if `type` is 'AMOUNT'
 ```
 
 ***
+### `GET /v2/teachers/:teacherId/disciplines`
+**Authorization**
+```ts
+Bearer <JWT AccessToken>
+```
+**Request options**
+```ts
+{
+  params: {
+    teacherId: string,
+  },
+  query: {
+    notAnswered: boolean,
+  },
+}
+```
+**Response body**
+```ts
+{
+  disciplineTeacherId: string,
+  subjectName: string,
+}[]
+```
+**Expected exceptions**
+```ts
+400 InvalidEntityIdException: 'teacher with such id is not found'
+
+403 NoPermissionException 'You do not have permission to perform this action'
+```
+
+***
 ### `POST /v2/teachers`
 **Authorization**
 ```ts
