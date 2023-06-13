@@ -129,25 +129,29 @@
 if `type` is 'RADAR' or 'CIRCLE'
 ```ts
 {
-  name: string,
-  amount: number,
-  type: 'RADAR' | 'CIRCLE',
-  mark: number,
-}[]
+  marks: {
+    name: string,
+    amount: number,
+    type: 'RADAR' | 'CIRCLE',
+    mark: number,
+  }[]
+}
 ```
 if `type` is 'AMOUNT'
 ```ts
 {
-  name: string,
-  amount: number,
-  type: 'AMOUNT',
-  mark: {
-    1: number,
-    2: number,
-    ...
-    10: number,
-  },
-}[]
+  marks: {
+    name: string,
+    amount: number,
+    type: 'AMOUNT',
+    mark: {
+      1: number,
+      2: number,
+      ...
+      10: number,
+    },
+  }[]
+}
 ```
 **Expected exceptions**
 ```ts
