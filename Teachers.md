@@ -279,7 +279,6 @@ if `type` is 'AMOUNT'
 ### `GET /v2/teachers/:teacherId/disciplines`
 **Authorization**
 ```ts
-Bearer <JWT AccessToken>
 ```
 **Request options**
 ```ts
@@ -289,6 +288,7 @@ Bearer <JWT AccessToken>
   },
   query: {
     notAnswered: boolean,
+    userId: string,
   },
 }
 ```
