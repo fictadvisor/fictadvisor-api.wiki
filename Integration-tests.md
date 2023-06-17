@@ -59,3 +59,12 @@ If everything is okay, all tests will run properly.
 Well, it's a quite difficult question. You can see the examples of integration tests on our project from other developers. 
 
 Before integration tests, it's neccessary to create testing data. You can do this in `.beforeAll()` method. You must delete all data that you have created in `.afterAll()`. If you want, you can create data before any method, that you want.
+
+### Actions after tests
+
+Considering you have created database, migrated it, add seeding data, you need to stop container and restart it. So you will be sure that you have  a clear testing environment.
+
+To stop container, enter:
+```bash
+$ docker compose down
+```
