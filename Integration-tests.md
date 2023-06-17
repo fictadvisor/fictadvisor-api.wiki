@@ -36,3 +36,26 @@ To start seeding, enter:
 ```bash
 $ yarn test:seed
 ```
+
+### Environment of integration testing
+
+We have a `.testing.env` file that is available in our public repository. You can add new values if you need something to store.
+
+**Pay attention!** Don't store `.env` file. Testing environment can be corrupted after that. Use `.development.env` instead.
+
+### Integration tests
+
+Integration tests are stored in files with .ispec.ts extension. It's required, because configuration of integration tests is determined in jest.integration.config.json, where you can see an extension of file.
+
+To start tests, enter:
+```bash
+$ yarn test:integration
+```
+
+If everything is okay, all tests will run properly.
+
+### How to write integration tests?
+
+Well, it's a quite difficult question. You can see the examples of integration tests on our project from other developers. 
+
+Before integration tests, it's neccessary to create testing data. You can do this in `.beforeAll()` method. You must delete all data that you have created in `.afterAll()`. If you want, you can create data before any method, that you want.
