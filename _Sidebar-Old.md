@@ -1,4 +1,4 @@
-- [Groups](https://github.com/fictadvisor/fictadvisor-api/wiki/Groups)
+- [Disciplines](https://github.com/fictadvisor/fictadvisor-api/wiki/Disciplines)
 - [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
 - [Security](https://github.com/fictadvisor/fictadvisor-api/wiki/Security)
