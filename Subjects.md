@@ -1,5 +1,4 @@
 # Navigation
-- [Отримати перелік всіх предметів](#get-v2subjects)
 - [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати викладачів предмету](#get-v2subjectssubjectIdteachers)
 - [Створити предмет](#post-v2subjects)
@@ -7,42 +6,6 @@
 - [Видалити предмет](#delete-v2subjectssubjectId)
 
 # Endpoints
-### `GET /v2/subjects`
-**Authorization**
-```ts
-
-```
-**Request options**
-```ts
-{
-  query: {
-    page?: number,
-    pageSize?: number,
-    search?: string,
-    sort?: string,
-    order?: 'asc' | 'desc',
-    group?: string,
-  },
-}
-```
-**Response body**
-```ts
-{
-  subjects: {
-    id: string,
-    name: string,
-    amount: number,
-  }[],
-}
-
-```
-**Expected exceptions**
-```ts
-400 InvalidQueryException: 'page must be a number'
-400 InvalidQueryException: 'pageSize must be a number'
-400 InvalidQueryException: 'wrong value for order'
-```
-
 ***
 ### `GET /v2/subjects/:subjectId`
 **Authorization**
