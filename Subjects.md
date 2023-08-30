@@ -1,37 +1,10 @@
 # Navigation
-- [Отримати предмет за id](#get-v2subjectssubjectid)
 - [Отримати викладачів предмету](#get-v2subjectssubjectIdteachers)
 - [Створити предмет](#post-v2subjects)
 - [Оновити предмет](#patch-v2subjectssubjectId)
 - [Видалити предмет](#delete-v2subjectssubjectId)
 
 # Endpoints
-***
-### `GET /v2/subjects/:subjectId`
-**Authorization**
-```ts
-
-```
-**Request options**
-```ts
-{
-  params: {
-    subjectId: string,
-  },
-}
-```
-**Response body**
-```ts
-{
-  id: string,
-  name: string,
-}
-```
-**Expected exceptions**
-```ts
-400 InvalidEntityIdException: 'subject with such id is not found'
-```
-
 ***
 ### `GET /v2/subjects/:subjectId/teachers`
 **Authorization**
