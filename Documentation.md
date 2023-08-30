@@ -9,7 +9,6 @@ The documentation consists of a list of endpoints implemented in this API. For e
 - [Disciplines](https://github.com/fictadvisor/fictadvisor-api/wiki/Disciplines)
 - [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
-- [Poll](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll)
 - [Schedule](https://github.com/fictadvisor/fictadvisor-api/wiki/Schedule)
 
 # Guards
