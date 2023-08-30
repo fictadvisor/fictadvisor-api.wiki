@@ -1,5 +1,4 @@
 # Navigation
-- [Зареєструвати користувача через Телеграм](#post-v2authregisterTelegram)
 - [Зареєструвати користувача](#post-v2authregister)
 - [Автентифікувати користувача через Телеграм](#post-v2authloginTelegram)
 - [Відправити код на відновлення паролю](#post-v2usersforgotPassword)
@@ -15,28 +14,6 @@
 - [Перевірити чи зареєстрований в телеграмі](#get-v2authcheckRegisterTelegramtoken)
 
 # Endpoints
-***
-### `POST /v2/auth/registerTelegram`
-**Authorization**
-```ts
-Bearer <Bot Token>
-```
-**Request options**
-```ts
-{
-  body: {
-    token: string,
-    telegramId: number,
-  },
-}
-```
-**Response body**
-```ts
-```
-**Expected exceptions**
-```ts
-```
-
 ***
 ### `POST /v2/auth/register`
 **Authorization**
