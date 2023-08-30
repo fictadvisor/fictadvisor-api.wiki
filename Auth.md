@@ -1,5 +1,4 @@
 # Navigation
-- [Зареєструвати користувача](#post-v2authregister)
 - [Автентифікувати користувача через Телеграм](#post-v2authloginTelegram)
 - [Відправити код на відновлення паролю](#post-v2usersforgotPassword)
 - [Відновити пароль](#post-v2usersresetPasswordtoken)
@@ -14,73 +13,6 @@
 - [Перевірити чи зареєстрований в телеграмі](#get-v2authcheckRegisterTelegramtoken)
 
 # Endpoints
-***
-### `POST /v2/auth/register`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-{
-  body: {
-    student:
-    {
-      groupId: string,
-      firstName: string,
-      middleName?: string,
-      lastName: string,
-      isCaptain: boolean
-    },
-    user:
-    {
-      username: string,
-      email: string,
-      password: string,
-    },
-    telegram?:
-    {
-      auth_date: number,
-      first_name: string,
-      hash: string,
-      id: number,
-      last_name: string,
-      photo_url: string,
-      username: string,
-    },
-  },
-}
-```
-**Response body**
-```ts
-```
-**Expected exceptions**
-```ts
-400 InvalidBodyException: 'Group id can not be empty' 
-
-400 InvalidBodyException: 'First name is not correct (A-Я(укр.)\\-\' ), or too short (min: 2), or too long (max: 40)' 
-400 InvalidBodyException: 'First name is empty'
-
-400 InvalidBodyException: 'Middle name is not correct (A-Я(укр.)\\-\' ), or too short (min: 2), or too long (max: 40)'
-400 InvalidBodyException: 'Middle name is empty'
-
-400 InvalidBodyException: 'Last name is not correct (A-Я(укр.)\\-\' ), or too short (min: 2), or too long (max: 40)'
-400 InvalidBodyException: 'Last name is empty'
-
-400 InvalidBodyException: 'Username is not correct (a-zA-Z0-9_), or too short (min: 2), or too long (max: 40)'
-400 InvalidBodyException: 'Username is empty'
-
-400 InvalidBodyException: 'Email is not an email'
-400 InvalidBodyException: 'Email is empty'
-
-400 InvalidBodyException: 'Password is not correct (A-Za-z, at least one capital letter; at least one specific character; at least one digit), or too short (min: 8) or too long (max: 50)'
-400 InvalidBodyException: 'password is empty'
-
-400 InvalidBodyException: 'first_name can not be empty'
-400 InvalidBodyException: 'hash can not be empty'  
-400 InvalidBodyException: 'photo_url can not be empty'
-400 InvalidBodyException: 'username can not be empty'
-```
-
 ***
 ### `POST /v2/auth/loginTelegram`
 **Authorization**
