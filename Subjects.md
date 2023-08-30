@@ -1,5 +1,4 @@
 # Navigation
-- [Отримати викладачів предмету](#get-v2subjectssubjectIdteachers)
 - [Створити предмет](#post-v2subjects)
 - [Оновити предмет](#patch-v2subjectssubjectId)
 - [Видалити предмет](#delete-v2subjectssubjectId)
