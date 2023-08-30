@@ -1,7 +1,6 @@
 - [Disciplines](https://github.com/fictadvisor/fictadvisor-api/wiki/Disciplines)
 - [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
-- [Security](https://github.com/fictadvisor/fictadvisor-api/wiki/Security)
 - [Migration](https://github.com/fictadvisor/fictadvisor-api/wiki/Migration)
 - [Poll](https://github.com/fictadvisor/fictadvisor-api/wiki/Poll)
 - [Schedule](https://github.com/fictadvisor/fictadvisor-api/wiki/Schedule)
