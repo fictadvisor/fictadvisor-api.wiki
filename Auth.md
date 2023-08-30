@@ -1,6 +1,4 @@
 # Navigation
-- [Автентифікувати користувача через Телеграм](#post-v2authloginTelegram)
-- [Відправити код на відновлення паролю](#post-v2usersforgotPassword)
 - [Відновити пароль](#post-v2usersresetPasswordtoken)
 - [Оновити пароль в кабінеті](#patch-v2authupdatePassword)
 - [Отримати користувача](#get-v2authme)
@@ -13,59 +11,6 @@
 - [Перевірити чи зареєстрований в телеграмі](#get-v2authcheckRegisterTelegramtoken)
 
 # Endpoints
-***
-### `POST /v2/auth/loginTelegram`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-{
-  body: {
-    auth_date: number,
-    first_name: string,
-    hash: string,
-    id: number,
-    last_name: string,
-    photo_url: string,
-    username: string,
-  },
-}
-```
-**Response body**
-```ts
-{
-  refreshToken: string,
-  accessToken: string,
-}
-```
-**Expected exceptions**
-```ts
-400 InvalidBodyException: 'first_name can not be empty'
-400 InvalidBodyException: 'hash can not be empty'  
-400 InvalidBodyException: 'photo_url can not be empty'
-400 InvalidBodyException: 'username can not be empty'
-```
-
-***
-### `PATCH /v2/auth/refresh`
-**Authorization**
-```ts
-Bearer <JWT AccessToken>
-```
-**Request options**
-```ts
-```
-**Response body**
-```ts
-{
-  accessToken: string,
-}
-```
-**Expected exceptions**
-```ts
-```
-
 ***
 ### `PATCH /v2/auth/updatePassword`
 **Authorization**
