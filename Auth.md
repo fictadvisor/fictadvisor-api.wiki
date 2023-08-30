@@ -1,5 +1,4 @@
 # Navigation
-- [Автентифікувати користувача](#post-v2authlogin)
 - [Зареєструвати користувача через Телеграм](#post-v2authregisterTelegram)
 - [Зареєструвати користувача](#post-v2authregister)
 - [Автентифікувати користувача через Телеграм](#post-v2authloginTelegram)
@@ -16,26 +15,6 @@
 - [Перевірити чи зареєстрований в телеграмі](#get-v2authcheckRegisterTelegramtoken)
 
 # Endpoints
-***
-### `POST /v2/auth/login`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-```
-**Response body**
-```ts
-{
-  refreshToken: string,
-  accessToken: string,
-}
-```
-**Expected exceptions**
-```ts
-402 UnauthorizedException: 'The email hasn't verified yet'
-```
-
 ***
 ### `POST /v2/auth/registerTelegram`
 **Authorization**
