@@ -1,6 +1,4 @@
 # Navigation
-- [Оновити токен доступу](#patch-v2authrefresh)
-- [Відправити лист для підтвердження пошти](#post-v2authregisterverifyEmail)
 - [Верифікувати користувача](#post-v2authregisterverifyEmailtoken)
 - [Перевірити чи існує за поштою | юзернеймом](#get-v2authverifyIsRegistered) 
 - [Перевірити чи є староста в групі](#get-v2authcheckCaptaingroupId)
