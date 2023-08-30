@@ -7,58 +7,6 @@
 
 # Endpoints
 ***
-### `POST /v2/auth/resetPassword/:token`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-{
-  params: {
-    token: string,
-  },
-  body: {
-    password: string,
-  },
-}
-```
-**Response body**
-```ts
-```
-**Expected exceptions**
-```ts
-400 InvalidBodyException: 'Password is not correct (A-Za-z, at least one capital letter; at least one specific character; at least one digit), or too short (min: 8) or too long (max: 50)'
-400 InvalidBodyException: 'Password is empty'
-
-400 InvalidResetTokenException: 'Reset token is expired or invalid'
-```
-
-***
-### `Post /v2/auth/register/verifyEmail`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-{
-  body: {
-    email: string,
-  },
-}
-```
-**Response body**
-```ts
-```
-**Expected exceptions**
-```ts
-400 InvalidBodyException: 'Email is not email'
-
-400 NotRegisteredException: 'This email is not registered yet'
-
-429 TooManyActionsException: 'Too many actions. Try later'
-```
-
-***
 ### `Post /v2/auth/register/verifyEmail/:token`
 **Authorization**
 ```ts
