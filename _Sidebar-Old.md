@@ -3,5 +3,4 @@
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
 - [Migration](https://github.com/fictadvisor/fictadvisor-api/wiki/Migration)
 - [Student's resources](https://github.com/fictadvisor/fictadvisor-api/wiki/Student's-resources)
-- [Discipline teachers](https://github.com/fictadvisor/fictadvisor-api/wiki/Discipline-teachers)
 - [.env explanation](https://github.com/fictadvisor/fictadvisor-api/wiki/.env-explanation)
