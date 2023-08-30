@@ -2,4 +2,5 @@
 - [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
 - [Migration](https://github.com/fictadvisor/fictadvisor-api/wiki/Migration)
+- [Integration-tests](https://github.com/fictadvisor/fictadvisor-api/wiki/Integration-tests)
 - [.env explanation](https://github.com/fictadvisor/fictadvisor-api/wiki/.env-explanation)
