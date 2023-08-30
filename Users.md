@@ -1,7 +1,6 @@
 # Navigation
 - [Верифікувати статус студента](#patch-v2usersuseridverifyStudent)
 - [Верифікувати статус супергероя](#patch-v2usersuseridverifySuperhero)
-- [Запит на оновлення групи](#patch-v2usersuseridrequestNewGroup)
 - [Додати супергероя](#post-v2usersuseridsuperhero)
 - [Надати користувачу роль](#post-v2usersuseridroles)
 - [Забрати у користувача роль](#delete-v2usersuseridrolesroleId)
@@ -97,39 +96,6 @@ Bearer <Bot Token>
 
 400 InvalidBodyException: 'State is not an enum'
 ```
-
-***
-### `PATCH /v2/users/:userId/requestNewGroup`
-**Authorization**
-```ts
-Bearer <JWT AccessToken>
-```
-**Request options**
-```ts
-{
-  params: {
-    userId: string,
-  },
-  body: {
-    groupId: string,
-    isCaptain: boolean,
-  },
-}
-```
-**Response body**
-```ts
-```
-**Expected exceptions**
-```ts
-403 NoPermissionException 'You do not have permission to perform this action'
-
-400 InvalidEntityIdException: 'user with such id is not found'
-
-400 InvalidBodyException: 'Group id can not be empty'
-400 InvalidBodyException: 'IsCaptain is not a number'
-400 InvalidBodyException: 'IsCaptain can not be empty'
-```
-
 ***
 ### `POST /v2/users/:userId/superhero`
 **Authorization**
