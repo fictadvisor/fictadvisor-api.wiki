@@ -7,7 +7,6 @@ The documentation consists of a list of endpoints implemented in this API. For e
 # Endpoints
 
 - [Disciplines](https://github.com/fictadvisor/fictadvisor-api/wiki/Disciplines)
-- [Groups](https://github.com/fictadvisor/fictadvisor-api/wiki/Groups)
 - [Users](https://github.com/fictadvisor/fictadvisor-api/wiki/Users)
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
 - [Security](https://github.com/fictadvisor/fictadvisor-api/wiki/Security)
