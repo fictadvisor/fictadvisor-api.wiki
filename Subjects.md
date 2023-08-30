@@ -5,38 +5,6 @@
 
 # Endpoints
 ***
-### `GET /v2/subjects/:subjectId/teachers`
-**Authorization**
-```ts
-```
-**Request options**
-```ts
-{
-  params: {
-    subjectId: string,
-  },
-}
-```
-**Response body**
-```ts
-{
-  subjectName: string,
-  teachers: {
-    id: string,
-    firstName: string,
-    middleName: string,
-    lastName: string,
-    avatar: string,
-    roles: ( 'LECTURER' | 'LABORANT' | 'PRACTICIAN' )[]
-  }[],
-}
-```
-**Expected exceptions**
-```ts
-400 InvalidEntityIdException: 'subject with such id is not found'
-```
-
-***
 ### `POST /v2/subjects`
 **Authorization**
 ```ts
