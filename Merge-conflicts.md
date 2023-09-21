@@ -1,0 +1,51 @@
+## Introduction
+
+**What is a merge conflict?**
+
+Merge conflicts occur in version control systems (Git) when **two or more branches or change-sets cannot be automatically merged** because they contain **conflicting changes to the same part of a file or code-base**. 
+
+**Reasons of conflicts**
+
+Conflicts generally arise when two developers have changed the same lines in a file, or if **one developer (A)** deleted a file while **another developer (B)** was modifying it. In these cases, Git cannot automatically determine what is correct. Conflicts only affect the developer conducting the merge, the rest of the team is unaware of the conflict. Git will mark the file as being conflicted and halt the merging process. It is then the developers' responsibility to resolve the conflict.
+
+## How to resolve merge conflicts? 
+
+Git modifies the conflicting files to include special markers that indicate where the conflicts occur. These markers typically look like this:
+
+```
+<<<<<<< HEAD
+// Your changes
+=======
+// Their changes
+>>>>>>> branch_name
+```
+* `<<<<<<< HEAD` indicates the start of your changes.
+* `=======` separates your changes from the other branch's changes.
+* `>>>>>>> branch_name` indicates the start of the other branch's changes.
+
+**How to resolve conflicts using WebStorm?**
+
+1. First and foremost, you should open **Git menu** (ALT + 9).
+
+2. You should find **local dev** and **update** it.
+
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/9d18954f-5a9f-4237-9921-4c704915e49d)
+
+3. Then you should perform **Rebase** `label/name-of-your-branch` onto `dev` .
+
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/7e2f4769-b248-442e-bb79-abd308526fa9)
+
+4. In this menu you should choose file. **Hint** : you **must choose** neither `Accept Theirs`, nor `Accept Yours`.
+
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/2a096dfd-6eb6-48dc-ad0a-f7c577b35bd1)
+
+5. In the central part of this menu you **should add necessarily changes** (from `dev`). Finally, you click the `Apply` button.
+
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/a874f97b-b4e9-488a-ab46-4366c86ade14)
+
+6. `Rebase successful` means that you` have done everything right.
+
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/e6fbb5b8-cbfd-4761-9940-e4bbc4a24de4)
+
+7. Eventually, use **Amend commit** and **force push**. 
+
