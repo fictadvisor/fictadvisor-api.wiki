@@ -4,7 +4,7 @@
 
 Merge conflicts occur in version control systems (Git) when **two or more branches or change-sets cannot be automatically merged** because they contain **conflicting changes to the same part of a file or code-base**. 
 
-**Reasons of conflicts**
+**Reasons for conflicts**
 
 Conflicts generally arise when two developers have changed the same lines in a file, or if **one developer (A)** deleted a file while **another developer (B)** was modifying it. In these cases, Git cannot automatically determine what is correct. Conflicts only affect the developer conducting the merge, the rest of the team is unaware of the conflict. Git will mark the file as being conflicted and halt the merging process. It is then the developers' responsibility to resolve the conflict.
 
