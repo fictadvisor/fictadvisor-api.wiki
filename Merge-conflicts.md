@@ -29,11 +29,11 @@ Git modifies the conflicting files to include special markers that indicate wher
 
 2. You should find **local dev** and **update** it.
 
-![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/9d18954f-5a9f-4237-9921-4c704915e49d)
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/e7adfe6e-0b81-42eb-862b-79501f70fc0b)
 
 3. Then you should perform **Rebase** `label/name-of-your-branch` onto `dev` .
 
-![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/7e2f4769-b248-442e-bb79-abd308526fa9)
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/5987216c-1c8a-4138-9754-a4ae89c44811)
 
 4. In this menu you should choose `Merge`. **Hint** : you **must choose** neither `Accept Theirs`, nor `Accept Yours`.
 
