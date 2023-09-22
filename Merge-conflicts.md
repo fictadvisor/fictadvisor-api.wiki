@@ -35,11 +35,11 @@ Git modifies the conflicting files to include special markers that indicate wher
 
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/7e2f4769-b248-442e-bb79-abd308526fa9)
 
-4. In this menu you should choose file. **Hint** : you **must choose** neither `Accept Theirs`, nor `Accept Yours`.
+4. In this menu you should choose `Merge`. **Hint** : you **must choose** neither `Accept Theirs`, nor `Accept Yours`.
 
-![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/2a096dfd-6eb6-48dc-ad0a-f7c577b35bd1)
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/cdadc20d-272c-4801-9519-ce14f6225aad)
 
-5. In the central part of this menu you **should add necessarily changes** (from `dev`). Finally, you click the `Apply` button.
+5. In the central part of this menu you **should add necessary changes** (both from `dev` and from `yours`). **Only after this message 'All changes have been processed'**, you click the `Apply` button.
 
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/a874f97b-b4e9-488a-ab46-4366c86ade14)
 
@@ -47,5 +47,5 @@ Git modifies the conflicting files to include special markers that indicate wher
 
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/e6fbb5b8-cbfd-4761-9940-e4bbc4a24de4)
 
-7. Eventually, use **Amend commit** and **force push**. 
+7. Usually, the amend commit is done automatically when there are no other changes in the file, except for the **Rebase** (only a **force push is done**)
 
