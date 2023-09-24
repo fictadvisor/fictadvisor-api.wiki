@@ -39,7 +39,7 @@ Git modifies the conflicting files to include special markers that indicate wher
 
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/cdadc20d-272c-4801-9519-ce14f6225aad)
 
-5. In the central part of this menu you **should add necessary changes** (both from `dev` and from `yours`). **Only after this message 'All changes have been processed'**, you click the `Apply` button.
+5. In the central part of this menu you **should add necessary changes** (both from `dev` and from `yours`). **Only after this message 'All changes have been processed'**, you click the `Apply` button. **Nota Bene!** In some cases you should write code in order to handle changes from both sides.
 
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/a874f97b-b4e9-488a-ab46-4366c86ade14)
 
