@@ -234,3 +234,7 @@ When you describe fields, for example, in dtos, you should use appropriate words
 
    * **Wrong description**: `A reset token`;
    * **Great description**: `A password reset token that is generated and sent to the user's email address`.
+
+When you describe default values in **dtos**, you should follow the database (if the database has default value, also `NULL`). Thus, you should add the default value from the database to your dto. **Nota bene** this value MUST be optional. For instance, you have `QuerySemesterDTO` with `year?` and `semester?` fields. In the database they have default value `NULL` => you should add in `@ApiPropertyOptional()` `default: null,` both for `year?` and `semester?`
+
+When you describe default values in **responses**, you should use `@ApiProperty()`, not `@ApiPropertyOptional()`. If the field is **optional** => it is **default** in response. For example, you have `CaptainResponse` with optional field `telegramId?` => you should add in `@ApiProperty()` `default: null,` for `telegramId?`
