@@ -54,7 +54,7 @@ async update (
         
   InvalidBodyException: 
     Proper name is expected
-    Code can not be empty`,
+    Code cannot be empty`,
 })
 async update (
   @Param('groupId', GroupByIdPipe) groupId: string,
@@ -81,4 +81,114 @@ async update (
   return this.groupMapper.getGroup(group);
 }
 ```
+
+* **@ApiForbiddenResponse()**: This decorator is used to document a response that indicates forbidden access (HTTP status code 403). **Example**:
+```ts
+// ...
+@ApiForbiddenResponse({
+  description: `\n
+  NoPermissionException: 
+    You do not have permission to perform this action`,
+  })
+async update (
+  @Param('groupId', GroupByIdPipe) groupId: string,
+  @Body() body: UpdateGroupDTO,
+) {
+  const group = await this.groupService.updateGroup(groupId, body);
+  return this.groupMapper.getGroup(group);
+}
+```
+
+### Auth
+
+* **@ApiBearerAuth()**: This decorator is used to specify that an operation requires authentication using **a bearer token**. It is applied at the method or class level. **Example**:
+```ts
+@ApiBearerAuth()
+// ...
+async update (
+  @Param('groupId', GroupByIdPipe) groupId: string,
+  @Body() body: UpdateGroupDTO,
+) {
+  const group = await this.groupService.updateGroup(groupId, body);
+  return this.groupMapper.getGroup(group);
+}
+```
+
+* **@ApiBasicAuth()**: This decorator is used to document that a specific API endpoint requires Basic Authentication. Basic Authentication involves including a username and password in the request headers. **Example**: 
+```ts
+@ApiBasicAuth()
+// ...
+@Post('/login')
+async login (@Request() req) {
+  return this.authService.login(req.user);
+}
+```
+## Params
+
+**@ApiParam()**: This decorator is used to document parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected parameters, such as their name, description, type, and whether they are required. **Example**: 
+```ts
+// ...
+@ApiParam({
+  name: 'groupId',
+  required: true,
+  description: 'Id of the group to update',
+})
+async update (
+  @Param('groupId', GroupByIdPipe) groupId: string,
+  @Body() body: UpdateGroupDTO,
+) {
+  const group = await this.groupService.updateGroup(groupId, body);
+  return this.groupMapper.getGroup(group);
+}
+```
+
+## Query 
+
+**@ApiQuery()**: This decorator is used to document query parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected query parameters, such as their name, description, type, and whether they are required. **Example**: 
+```ts
+// ...
+@ApiQuery({
+  name: 'week',
+  required: false,
+})
+// ...
+async getGeneralEvents (
+  @Param('groupId', GroupByIdPipe) id: string,
+  @Query('week') week: number,
+  @Query(EventFiltrationPipe) query: GeneralEventFiltrationDTO,
+) {
+  const result = await this.scheduleService.getGeneralGroupEventsWrapper(
+    id,
+    week,
+    query,
+  );
+  return {
+    events: this.scheduleMapper.getEvents(result.events),
+    week: result.week,
+    startTime: result.startTime,
+  };
+}
+```
+
+## Properties 
+
+**@ApiPropery**(): This decorator provides information about the property, such as its type, description, and any additional details relevant for Swagger documentation. **Example**: 
+```ts
+export class CreateGrantDTO {
+  @ApiProperty({
+    description: 'A string that specifies the permission itself',
+  })
+  @IsNotEmpty(validationOptionsMsg('Permission cannot be empty'))
+    permission: string;
+
+  @ApiPropertyOptional({
+    description: 'Established right or not',
+    default: true,
+  })
+  @IsBoolean(validationOptionsMsg('Set is not a boolean'))
+  @IsOptional()
+    set?: boolean;
+}
+```
+
 
