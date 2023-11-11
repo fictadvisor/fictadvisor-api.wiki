@@ -123,7 +123,7 @@ async login (@Request() req) {
   return this.authService.login(req.user);
 }
 ```
-## Params
+### Params
 
 **@ApiParam()**: This decorator is used to document parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected parameters, such as their name, description, type, and whether they are required. **Example**: 
 ```ts
@@ -142,7 +142,7 @@ async update (
 }
 ```
 
-## Query 
+### Query 
 
 **@ApiQuery()**: This decorator is used to document query parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected query parameters, such as their name, description, type, and whether they are required. **Example**: 
 ```ts
@@ -170,7 +170,7 @@ async getGeneralEvents (
 }
 ```
 
-## Properties 
+### Properties 
 
 **@ApiPropery**(): This decorator provides information about the property, such as its type, description, and any additional details relevant for Swagger documentation. **Example**: 
 ```ts
@@ -191,4 +191,13 @@ export class CreateGrantDTO {
 }
 ```
 
+## Placement of decorators in controllers
 
+Our style has strict rules for placing decorators in controllers (**I strongly recommend you to follow these theses**)
+
+1. Your controller should start with `@ApiTags(tagName: string)` with `@Controller` + exporting class.
+2. Then you are describing particular endpoint. The first decorator in your endpoint should be `Auth decorator`, for instance, `@ApiBearerAuth()` or `@ApiBasicAuth()`.
+3. After that, you should add `@ApiOkResponse({ type: ...Response})`, where `...Response` is our **response**. 
+4. Afterwards, you should add `@ApiBadRequestResponse()` + `@ApiUnauthorizedResponse` + `@ApiForbiddenResponse` with error description (**Nota Bene** you MUST use our error description style).
+5. Subsequently, you should add custom `@ApiEndpoint()` with both **summary** and **permission**.
+6. Eventually, you should add decorator that defines a route that handles HTTP method (e.g. `@Post`).
