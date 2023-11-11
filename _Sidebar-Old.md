@@ -3,5 +3,6 @@
 - [Auth](https://github.com/fictadvisor/fictadvisor-api/wiki/Auth)
 - [Migration](https://github.com/fictadvisor/fictadvisor-api/wiki/Migration)
 - [Merge conflicts](https://github.com/fictadvisor/fictadvisor-api/wiki/Merge-conflicts)
+- [Swagger documentation](https://github.com/fictadvisor/fictadvisor-api/wiki/Swagger-documentation)
 - [Integration-tests](https://github.com/fictadvisor/fictadvisor-api/wiki/Integration-tests)
 - [.env explanation](https://github.com/fictadvisor/fictadvisor-api/wiki/.env-explanation)
