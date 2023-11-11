@@ -217,4 +217,6 @@ should follow these rules:
 * Your error should be **informative**.
 * You should use templates e.g. `Discipline id cannot be empty`; `Discipline type must be an enum`; `Contact with such name is not found` etc...
 
+## Swagger structure on the web page
+
 
