@@ -197,7 +197,24 @@ Our style has strict rules for placing decorators in controllers (**I strongly r
 
 1. Your controller should start with `@ApiTags(tagName: string)` with `@Controller` + exporting class.
 2. Then you are describing particular endpoint. The first decorator in your endpoint should be `Auth decorator`, for instance, `@ApiBearerAuth()` or `@ApiBasicAuth()`.
-3. After that, you should add `@ApiOkResponse({ type: ...Response})`, where `...Response` is our **response**. 
+3. After that, you should add `@ApiOkResponse({ type: ...Response })`, where `...Response` is our **response**. 
 4. Afterwards, you should add `@ApiBadRequestResponse()` + `@ApiUnauthorizedResponse` + `@ApiForbiddenResponse` with error description (**Nota Bene** you MUST use our error description style).
 5. Subsequently, you should add custom `@ApiEndpoint()` with both **summary** and **permission**.
 6. Eventually, you should add decorator that defines a route that handles HTTP method (e.g. `@Post`).
+
+## Description of errors
+
+Firstly, you should understand what type of error you are describing. For example, in `@ApiUnauthorizedResponse()` you should add this description : 
+```
+description: `\n
+  UnauthorizedException:
+    Unauthorized`,
+```
+If you describe `@ApiBadRequestResponse()`, thus you need to look at **services** and **dtos**. When you describe your custom error, you 
+should follow these rules: 
+
+* Your error should be **short** without using unnecessary words.
+* Your error should be **informative**.
+* You should use templates e.g. `Discipline id cannot be empty`; `Discipline type must be an enum`; `Contact with such name is not found` etc...
+
+
