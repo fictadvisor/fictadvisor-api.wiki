@@ -223,5 +223,14 @@ should follow these rules:
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/2b1cdf72-25c2-4b4a-9cef-b787ce914723)
 ![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/cde82733-0f16-444b-aea5-5eba98c45410)
 
+## Describing fields and adding default values
 
+When you describe fields, for example, in dtos, you should use appropriate words, tell the essence of this field, but not to repeat the name of the field. **Example**: 
+* You have ForgotPasswordDTO with `email` field. You should understand when, why and where this field is used. 
 
+   * **Wrong description**: `Email of the user`;
+   * **Great description**: `Email address of the user for whom you want to initiate the password reset procedure`.
+* You have `resetPassword` endpoint with `token` param. 
+
+   * **Wrong description**: `A reset token`;
+   * **Great description**: `A password reset token that is generated and sent to the user's email address`.
