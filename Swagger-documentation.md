@@ -219,4 +219,9 @@ should follow these rules:
 
 ## Swagger structure on the web page
 
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/c187ea0f-300a-496c-97e5-4eaacc692cb4)
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/2b1cdf72-25c2-4b4a-9cef-b787ce914723)
+![image](https://github.com/fictadvisor/fictadvisor-api/assets/71943754/cde82733-0f16-444b-aea5-5eba98c45410)
+
+
 
