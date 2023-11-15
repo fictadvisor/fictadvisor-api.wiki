@@ -10,184 +10,53 @@ Swagger is an open-source framework that allows developers to design, build, doc
 * **Communication**: Swagger documentation serves as a clear and shared reference point for developers, testers, product managers, and other stakeholders involved in the API development process. It helps in aligning understanding and expectations among team members.
 
 ## Main decorators 
+You should use the following decorators: 
 
-As you know, in NestJS a Swagger documentation is often integrated using decorators. There are several decorators specifically designed for this purpose. Below are some of the main decorators commonly used for Swagger documentation:
+* **@ApiTags(tagName: string)**
+* **@ApiOkResponse()**
+* **@ApiBadRequestResponse**
+* **@ApiUnauthorizedResponse()**
+* **@ApiForbiddenResponse()** 
+* **@ApiBearerAuth()**
+* **@ApiBasicAuth()**
+* **@ApiParam()**
+* **@ApiQuery()**
+* **@ApiPropery**()
 
-### Tags
+## @ApiEndpoint
 
-**@ApiTags(tagName: string)**: This decorator is used at the class level to attach a controller to a specific tag. Tags are useful for organizing and categorizing different API endpoints. **Example**:
+@ApiEndpoint is a custom decorator that provides a single interface for specifying a summary, permissions, and guards. This decorator takes an ApiEndpointParams object as a parameter, which contains the following fields:
+* summary: Brief description of the endpoint -> Required
+* permissions: Permissions required to access the endpoint -> Optional (if it is needed)
+* guards: The guards that are applied to the enpoint, e.g TelegramGuard or JwtGuard -> Optional (if it is needed)
+
+**Example with permissions**
 ```ts
-@ApiTags('Groups')
-@Controller({
-  version: '2',
-  path: '/groups',
+@ApiEndpoint({
+  summary: 'Request to update a student',
+  permissions: PERMISSION.USERS_$USERID_STUDENT_UPDATE,
 })
-export class GroupController {
-  // ...
+@Patch('/:userId/student')
+updateStudent (
+  @Param('userId', UserByIdPipe) userId: string,
+  @Body() body: UpdateStudentDTO,
+) {
+  return this.userService.updateStudent(userId, body);
 }
 ```
-### Responses
 
-* **@ApiOkResponse()**: This decorator is used to document successful (HTTP status code 200) responses for an API operation. It is commonly applied to controller methods to provide Swagger with information about the expected response when the operation is successful. **Example**:
+**Example with guards**
 ```ts
-// ...
-@ApiOkResponse({
-  type: GroupResponse,
+@ApiEndpoint({
+  summary: 'Give role to student',
+  guards: TelegramGuard,
 })
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
+@Post('/:userId/roles')
+giveRole (
+  @Param('userId', UserByIdPipe) userId: string,
+  @Body() { roleId }: GiveRoleDTO,
 ) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-
-```
-
-* **@ApiBadRequestResponse**: This decorator is used to used to document a response with HTTP status code 400 (Bad Request). **Example**:
-```ts
-// ...
-@ApiBadRequestResponse({
-  description: `\n
-  InvalidEntityIdException: 
-    Group with such id is not found
-        
-  InvalidBodyException: 
-    Proper name is expected
-    Code cannot be empty`,
-})
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
-) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-```
-
-* **@ApiUnauthorizedResponse()**: This decorator is used to document a response that indicates unauthorized access (HTTP status code 401). **Example**:
-```ts
-// ...
-@ApiUnauthorizedResponse({
-  description: `\n
-  UnauthorizedException:
-    Unauthorized`,
-})
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
-) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-```
-
-* **@ApiForbiddenResponse()**: This decorator is used to document a response that indicates forbidden access (HTTP status code 403). **Example**:
-```ts
-// ...
-@ApiForbiddenResponse({
-  description: `\n
-  NoPermissionException: 
-    You do not have permission to perform this action`,
-  })
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
-) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-```
-
-### Auth
-
-* **@ApiBearerAuth()**: This decorator is used to specify that an operation requires authentication using **a bearer token**. It is applied at the method or class level. **Example**:
-```ts
-@ApiBearerAuth()
-// ...
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
-) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-```
-
-* **@ApiBasicAuth()**: This decorator is used to document that a specific API endpoint requires Basic Authentication. Basic Authentication involves including a username and password in the request headers. **Example**: 
-```ts
-@ApiBasicAuth()
-// ...
-@Post('/login')
-async login (@Request() req) {
-  return this.authService.login(req.user);
-}
-```
-### Params
-
-**@ApiParam()**: This decorator is used to document parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected parameters, such as their name, description, type, and whether they are required. **Example**: 
-```ts
-// ...
-@ApiParam({
-  name: 'groupId',
-  required: true,
-  description: 'Id of the group to update',
-})
-async update (
-  @Param('groupId', GroupByIdPipe) groupId: string,
-  @Body() body: UpdateGroupDTO,
-) {
-  const group = await this.groupService.updateGroup(groupId, body);
-  return this.groupMapper.getGroup(group);
-}
-```
-
-### Query 
-
-**@ApiQuery()**: This decorator is used to document query parameters for a specific API endpoint. It is applied to method parameters and provides information about the expected query parameters, such as their name, description, type, and whether they are required. **Example**: 
-```ts
-// ...
-@ApiQuery({
-  name: 'week',
-  required: false,
-})
-// ...
-async getGeneralEvents (
-  @Param('groupId', GroupByIdPipe) id: string,
-  @Query('week') week: number,
-  @Query(EventFiltrationPipe) query: GeneralEventFiltrationDTO,
-) {
-  const result = await this.scheduleService.getGeneralGroupEventsWrapper(
-    id,
-    week,
-    query,
-  );
-  return {
-    events: this.scheduleMapper.getEvents(result.events),
-    week: result.week,
-    startTime: result.startTime,
-  };
-}
-```
-
-### Properties 
-
-**@ApiPropery**(): This decorator provides information about the property, such as its type, description, and any additional details relevant for Swagger documentation. **Example**: 
-```ts
-export class CreateGrantDTO {
-  @ApiProperty({
-    description: 'A string that specifies the permission itself',
-  })
-  @IsNotEmpty(validationOptionsMsg('Permission cannot be empty'))
-    permission: string;
-
-  @ApiPropertyOptional({
-    description: 'Established right or not',
-    default: true,
-  })
-  @IsBoolean(validationOptionsMsg('Set is not a boolean'))
-  @IsOptional()
-    set?: boolean;
+  return this.userService.giveRole(userId, roleId);
 }
 ```
 
@@ -199,7 +68,7 @@ Our style has strict rules for placing decorators in controllers (**I strongly r
 2. Then you are describing particular endpoint. The first decorator in your endpoint should be `Auth decorator`, for instance, `@ApiBearerAuth()` or `@ApiBasicAuth()`.
 3. After that, you should add `@ApiOkResponse({ type: ...Response })`, where `...Response` is our **response**. 
 4. Afterwards, you should add `@ApiBadRequestResponse()` + `@ApiUnauthorizedResponse` + `@ApiForbiddenResponse` with error description (**Nota Bene** you MUST use our error description style).
-5. Subsequently, you should add custom `@ApiEndpoint()` with both **summary** and **permission**.
+5. Subsequently, you should add custom `@ApiEndpoint()` with **summary** and **permission** or **guard** (if it's required).
 6. Eventually, you should add decorator that defines a route that handles HTTP method (e.g. `@Post`).
 
 ## Description of errors
